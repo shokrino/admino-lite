@@ -3,8 +3,8 @@
     var cfg = window.adminoRoleManager || {};
     var data = cfg.data || {};
     var root, currentRole = '', working = null, baseline = null, dirty = false, lastFocus = null;
-    var nativeOptioninoSubmit = false, roleSaveInProgress = false;
-    var busyButtons = [], busyTrigger = null, waitingForOptionino = false;
+    var roleSaveInProgress = false, saveLocked = false;
+    var busyButtons = [], busyTrigger = null;
 
     function byId(id) { return document.getElementById(id); }
     function esc(value) { return String(value === undefined || value === null ? '' : value).replace(/[&<>'"]/g, function (char) { return {'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[char]; }); }
@@ -19,18 +19,12 @@
         } catch (ignore) {}
     }
     function activateHostTab() {
-        var host = byId('role_manager_tab');
-        if (!host) return;
-        document.querySelectorAll('.tabcontent').forEach(function (panel) { panel.style.display = panel === host ? 'block' : 'none'; });
-        document.querySelectorAll('.tablinks').forEach(function (button) {
-            var target = button.getAttribute('onclick') || '';
-            button.classList.toggle('active', target.indexOf("'role_manager_tab'") !== -1 || target.indexOf('"role_manager_tab"') !== -1);
-        });
-        document.body.classList.add('admino-rm-host-active');
+        if (window.AdminoSettings) window.AdminoSettings.showTab('roles');
     }
-    function hostTabIsActive() {
-        var host = byId('role_manager_tab');
-        return !!host && window.getComputedStyle(host).display !== 'none';
+    function lockSettingsSave(on) {
+        if (!window.AdminoSettings || saveLocked === on) return;
+        saveLocked = on;
+        window.AdminoSettings.lock(on);
     }
     function setStatus(message, type) {
         var status = byId('admino-rm-save-status');
@@ -42,8 +36,7 @@
         root.setAttribute('aria-busy', busy ? 'true' : 'false');
         var layout = root.querySelector('.admino-rm-layout');
         if (layout) layout.inert = busy;
-        var optionino = byId('optionino');
-        if (optionino) optionino.classList.toggle('admino-rm-operation-active', busy);
+        lockSettingsSave(busy);
         if (busy) {
             if (button) busyTrigger = button;
             if (busyTrigger) {
@@ -51,14 +44,11 @@
                 busyTrigger.setAttribute('aria-busy', 'true');
             }
             var buttons = Array.prototype.slice.call(root.querySelectorAll('button'));
-            var form = byId('save-options-optionino');
-            if (form) buttons = buttons.concat(Array.prototype.slice.call(form.querySelectorAll('button[type="submit"], input[type="submit"]')));
             buttons.forEach(function (el) {
                 if (!busyButtons.some(function (record) { return record.element === el; })) busyButtons.push({element:el, disabled:el.disabled});
                 el.disabled = true;
             });
         } else {
-            waitingForOptionino = false;
             busyButtons.forEach(function (record) { record.element.disabled = record.disabled; });
             busyButtons = [];
             if (busyTrigger) {
@@ -103,6 +93,7 @@
         byId('admino-rm-discard').disabled = roleSaveInProgress || !dirty;
         if (dirty) setStatus('تغییرات هنوز روی سایت اعمال نشده‌اند.', 'notice');
         else setStatus('', '');
+        if (window.AdminoSettings) window.AdminoSettings.changed();
     }
     function renderRoleList(filter) {
         filter = String(filter || '').toLowerCase();
@@ -299,54 +290,23 @@
             return response;
         });
     }
-    function dispatchOptioninoSubmit(form) {
-        var submitEvent;
-        if (typeof window.Event === 'function') submitEvent = new Event('submit', {bubbles:true, cancelable:true});
-        else { submitEvent = document.createEvent('Event'); submitEvent.initEvent('submit', true, true); }
-        nativeOptioninoSubmit = true;
-        form.dispatchEvent(submitEvent);
-    }
-    function bindOptioninoSave() {
-        var form = byId('save-options-optionino');
-        if (!form) return;
-        var optionino = byId('optionino');
-        if (optionino) {
-            new MutationObserver(function () {
-                if (waitingForOptionino && !optionino.classList.contains('loading')) setRoleBusy(false);
-            }).observe(optionino, {attributes:true, attributeFilter:['class']});
-        }
-        form.addEventListener('submit', function (event) {
-            if (nativeOptioninoSubmit) { nativeOptioninoSubmit = false; return; }
-            if (roleSaveInProgress) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-            if (!hostTabIsActive()) return;
-            syncMenusFromDom();
-            updateDirty();
-            var button = event.submitter || form.querySelector('button[type="submit"], input[type="submit"]');
-            if (!dirty) {
-                waitingForOptionino = true;
-                setRoleBusy(true, button);
-                setStatus('در حال ذخیره نقش و محدودیت‌های منو…', 'loading');
-                return;
-            }
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            setRoleBusy(true, button);
-            var errorText = form.querySelector('.error-text');
-            var successText = form.querySelector('.success-text');
-            if (errorText) errorText.style.display = 'none';
-            if (successText) successText.style.display = 'none';
-            saveRole().then(function () {
-                // renderAll() replaces history buttons; lock the fresh controls too.
+    /* The settings page's single save button saves this role before the other settings. */
+    function registerWithSettings() {
+        if (!window.AdminoSettings) return;
+        window.AdminoSettings.register('roles', {
+            isDirty: function () { return !roleSaveInProgress && changeCount() > 0; },
+            save: function () {
                 setRoleBusy(true);
-                waitingForOptionino = true;
-                dispatchOptioninoSubmit(form);
-                if (!optionino || !optionino.classList.contains('loading')) setRoleBusy(false);
-            })['catch'](function (error) {
-                setRoleBusy(false);
-                setStatus(error.message, 'error');
-                if (errorText) { errorText.textContent = error.message; errorText.style.display = 'block'; }
-            });
-        }, true);
+                return saveRole().then(function (response) {
+                    setRoleBusy(false);
+                    return response;
+                }, function (error) {
+                    setRoleBusy(false);
+                    setStatus(error.message, 'error');
+                    throw error;
+                });
+            }
+        });
     }
     function restoreSnapshot(id, button) {
         if (roleSaveInProgress || controlsLocked()) return;
@@ -396,18 +356,11 @@
         root.addEventListener('keydown', function (event) {
             if (event.key === 'Enter' && !event.target.closest('.admino-rm-modal') && event.target.tagName !== 'TEXTAREA') event.preventDefault();
         });
-        document.addEventListener('click', function (event) {
-            var hostTab = event.target.closest('.tablinks');
-            if (!hostTab) return;
-            var target = hostTab.getAttribute('onclick') || '';
-            document.body.classList.toggle('admino-rm-host-active', target.indexOf('role_manager_tab') !== -1);
-        });
         document.addEventListener('keydown', function (event) { if(event.key==='Escape'){ var modal=root.querySelector('.admino-rm-modal:not([hidden])'); if(modal) closeModal(modal); } });
-        window.addEventListener('beforeunload', function (event) { if(dirty){ event.preventDefault(); event.returnValue=''; } });
     }
     document.addEventListener('DOMContentLoaded', function () {
         root = byId('admino-role-manager'); if (!root || !data.roles) return;
-        initFilters(); bindEvents(); bindOptioninoSave(); populateRoleSelects();
+        initFilters(); bindEvents(); registerWithSettings(); populateRoleSelects();
         var storedRole = '';
         try {
             storedRole = window.sessionStorage.getItem('adminoRmRole') || '';

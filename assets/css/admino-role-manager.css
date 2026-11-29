@@ -1,5 +1,5 @@
 .admino-rm {
-    --rm-accent: var(--optionino-main-color, #6f46bb);
+    --rm-accent: var(--primary, #6f46bb);
     --rm-bg: #f6f7fb;
     --rm-surface: #fff;
     --rm-surface-2: #fafbfc;
@@ -1335,16 +1335,13 @@
 }
 
 /* Role operations use a small button spinner instead of the full-page overlay. */
-#optionino.admino-rm-operation-active .loading-spinner-optionino {
-    display: none !important;
-}
-#optionino .admino-rm-pending-button {
+#admnl-settings .admino-rm-pending-button {
     cursor: wait !important;
 }
-#optionino .admino-rm-pending-button > .dashicons {
+#admnl-settings .admino-rm-pending-button > .dashicons {
     display: none;
 }
-#optionino .admino-rm-pending-button::before {
+#admnl-settings .admino-rm-pending-button::before {
     content: "";
     display: inline-block;
     width: 12px;
@@ -1385,7 +1382,7 @@
 }
 
 @media (prefers-reduced-motion:reduce) {
-    #optionino .admino-rm-pending-button::before { animation: none; }
+    #admnl-settings .admino-rm-pending-button::before { animation: none; }
     .admino-rm * {
         scroll-behavior: auto !important;
     }

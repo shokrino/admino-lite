@@ -140,68 +140,18 @@
         max-width: 100%;
     }
 
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.optionino-header, .optionino-section) {
-        box-sizing: border-box;
-        padding: 14px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .optionino-section {
-        flex-direction: column !important;
-        gap: 14px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.tab, .optionino-tab-content-outer, .tabcontent) {
-        box-sizing: border-box;
-        width: 100% !important;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tab {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tab-information {
-        width: 100%;
-        padding: 8px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tab .tablinks {
-        flex: 1 1 140px;
-        min-width: 0;
-        min-height: 44px;
-        padding: 10px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tabcontent {
-        padding: 12px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.optionino-button-set-box, .optionino-options-save-box) {
-        flex-wrap: wrap;
-        max-width: 100%;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.optionino-button-label, .submit-optionino) {
-        box-sizing: border-box;
-        min-height: 44px;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(textarea, .CodeMirror) {
-        max-width: 100%;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .optionino-tab-titles-box {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tablinks > svg {
-        flex-shrink: 0;
-    }
-
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs {
         display: flex;
         flex-wrap: nowrap;

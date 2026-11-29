@@ -1,164 +1,237 @@
-/* Admino's settings use one UI palette across all dashboard presets. */
-body.toplevel_page_admnl_option_settings #optionino {
-    --optionino-main-font: var(--admino-lite-font-family-name, sans-serif);
-    --admino-settings-bg: #f6f7fb;
-    --admino-settings-surface: #fff;
-    --admino-settings-raised: #fafbfc;
-    --admino-settings-soft: #f7f9fc;
-    --admino-settings-text: #172033;
-    --admino-settings-muted: #667085;
-    --admino-settings-border: #dfe7f1;
-    --admino-settings-accent: var(--optionino-main-color, #6f46bb);
-    color-scheme: light;
-    color: var(--admino-settings-text);
-    font-family: var(--optionino-main-font);
-    letter-spacing: normal;
+/* Admino settings page. Everything is scoped to #admnl-settings; dashboard presets skip this subtree. */
+#admnl-settings {
+	--primary: #6f46bb;
+	--primary-hover: #5c389f;
+	--primary-soft: #f2edfb;
+	--on-primary: #fff;
+	--surface: #fff;
+	--ink: #20242d;
+	--text: #4a5261;
+	--muted: #687385;
+	--subtle: #929aa8;
+	--line: #e3e6ea;
+	--line-strong: #d5dae0;
+	--surface-soft: #f7f8f9;
+	--surface-hover: #f1f3f5;
+	--field: #fff;
+	--ok: #13985a;
+	--ok-soft: #eafaf1;
+	--warn: #b76e00;
+	--warn-soft: #fff8ea;
+	--danger: #d42a38;
+	--danger-soft: #fef2f3;
+	--ring: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+	--shadow: 0 10px 24px rgb(27 47 80 / .035);
+	--font: var(--admino-lite-font-family-name, Vazirmatn), Vazirmatn, IRANSansX, IRANSans, YekanBakh, "Segoe UI", Tahoma, Arial, sans-serif;
+	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	color-scheme: light;
+	color: var(--text);
+	font-family: var(--font);
+	font-size: 13px;
+	line-height: 1.75;
+	letter-spacing: normal;
+	-webkit-font-smoothing: antialiased;
 }
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino {
-    --admino-settings-bg: #10131a;
-    --admino-settings-surface: #191e28;
-    --admino-settings-raised: #202632;
-    --admino-settings-soft: #293140;
-    --admino-settings-text: #f1f5f9;
-    --admino-settings-muted: #94a3b8;
-    --admino-settings-border: #343d4d;
-    --admino-settings-accent: color-mix(in srgb, var(--optionino-main-color, #6f46bb) 58%, #fff);
-    color-scheme: dark;
+:is(body.admino-color-dark, html.admino-theme-dark body) #admnl-settings {
+	--primary: #a68be6;
+	--primary-hover: #b9a3ee;
+	--primary-soft: #2a2340;
+	--on-primary: #160f26;
+	--surface: #191e28;
+	--ink: #f1f5f9;
+	--text: #c3cad6;
+	--muted: #94a3b8;
+	--subtle: #6b778a;
+	--line: #2c3442;
+	--line-strong: #3a4455;
+	--surface-soft: #202632;
+	--surface-hover: #262d3a;
+	--field: #141821;
+	--ok: #4ade80;
+	--ok-soft: #12291d;
+	--warn: #fbbf24;
+	--warn-soft: #2d2410;
+	--danger: #f87171;
+	--danger-soft: #331a1d;
+	--shadow: 0 10px 24px rgb(0 0 0 / .18);
+	color-scheme: dark;
 }
+/* The wrap is always dir="rtl", so the side gap follows the admin direction (body.rtl), not logical properties. */
+.wrap#admnl-settings { max-inline-size: 1480px; margin: 0 auto; padding: 0 20px 20px 0; }
+.rtl .wrap#admnl-settings { padding: 0 0 20px 20px; }
+/* Resets apply to Admino's own components only; panels keep their own styles. */
+#admnl-settings [hidden] { display: none !important; }
+#admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side), #admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) *, #admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) *::before, #admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) *::after { box-sizing: border-box; }
+#admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) :where(h1, h2, h3, p, ul, li, a, button, input, select, textarea, label) { font-family: inherit; letter-spacing: normal; }
+#admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) :where(h1, h2, p, ul) { margin: 0; padding: 0; color: inherit; }
+#admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) a { color: var(--ink); text-underline-offset: 3px; }
+#admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) a:focus { box-shadow: none; }
+#admnl-settings :is(.admnl-head, .admnl-notice, .admnl-tabs, .admnl-card, .admnl-side) :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.admnl-icon { display: block; flex: none; inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-#optionino :is(.optionino-input, .optionino-select, .button, .tablinks, .submit-optionino) {
-    font-family: var(--optionino-main-font);
+/* Header */
+.admnl-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-block-end: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.admnl-brand { min-inline-size: 0; }
+.admnl-brand__logo { display: block; inline-size: auto; block-size: 40px; }
+:is(body.admino-color-dark, html.admino-theme-dark body) .admnl-brand__logo { filter: brightness(0) invert(.92); }
+.admnl-brand p { margin-block-start: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.admnl-head__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admnl-head__version { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.admnl-head__version bdi { font-family: var(--mono); }
+
+#admnl-settings .admnl-notice { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+#admnl-settings .admnl-notice[data-tone="error"] { background: var(--danger-soft); color: var(--danger); }
+#admnl-settings .admnl-notice[data-tone="warn"] { background: var(--warn-soft); color: var(--warn); }
+
+/* Layout: tabs | content | side. Wide panels drop to two columns. */
+.admnl-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 270px; align-items: start; gap: 18px; }
+.admnl-tabs { position: sticky; inset-block-start: 52px; display: grid; gap: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 1px 2px rgb(16 24 40 / .03); }
+.admnl-tabs > p { margin: 2px 6px 6px; color: var(--muted); font-size: 11px; font-weight: 700; }
+#admnl-settings .admnl-tabs a { display: flex; align-items: center; gap: 9px; min-block-size: 42px; padding: 9px 11px; border-radius: 9px; color: var(--muted); font-weight: 600; text-decoration: none; transition: background-color .15s, color .15s; }
+#admnl-settings .admnl-tabs a:hover { background: var(--surface-soft); color: var(--ink); }
+#admnl-settings .admnl-tabs a[aria-current="page"] { background: var(--primary); color: var(--on-primary); box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 24%, transparent); }
+.admnl-main { min-inline-size: 0; }
+.admnl-section { display: grid; gap: 16px; }
+.admnl-side { position: sticky; inset-block-start: 52px; display: grid; gap: 12px; }
+.admnl-layout.is-wide { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.admnl-layout.is-wide .admnl-tabs { position: static; }
+.admnl-layout.is-wide .admnl-main { grid-column: 2; grid-row: 1 / span 2; }
+.admnl-layout.is-wide .admnl-side { grid-column: 1; grid-row: 2; position: static; }
+.admnl-layout.is-wide .admnl-summary, .admnl-layout.is-wide .admnl-support { display: none; }
+
+/* Cards and rows */
+.admnl-card { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.admnl-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 22px 16px; border-block-end: 1px solid var(--line); }
+#admnl-settings .admnl-card__head h2 { margin: 0; color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.5; }
+.admnl-card__head p { margin-block-start: 3px; color: var(--muted); font-size: 12px; }
+.admnl-card__icon { display: grid; place-items: center; flex: none; inline-size: 38px; block-size: 38px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); }
+.admnl-card__body { padding-inline: 22px; }
+
+.admnl-field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 8px 32px; padding-block: 17px; }
+.admnl-field + .admnl-field { border-block-start: 1px solid var(--line); }
+.admnl-field[hidden] + .admnl-field { border-block-start: 0; }
+.admnl-field--switch { grid-template-columns: minmax(0, 1fr) auto; }
+.admnl-field--textarea, .admnl-field--image { align-items: start; }
+.admnl-field--code { grid-template-columns: minmax(0, 1fr); }
+#admnl-settings .admnl-field__label > :is(label, span) { color: var(--ink); font-size: 13px; font-weight: 700; }
+.admnl-field__label p { margin-block-start: 3px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.admnl-field__control { min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-end; }
+.admnl-field__control > :is(textarea, input[type="text"], select, .admnl-media, .admnl-code, .admnl-field__error) { align-self: stretch; }
+#admnl-settings .admnl-field__error { margin-block-start: 6px; color: var(--danger); font-size: 12px; }
+
+/* Inputs */
+#admnl-settings .admnl-card :is(input[type="text"], textarea, select) {
+	inline-size: 100%; max-inline-size: 100%; min-block-size: 42px; margin: 0; padding: 8px 12px;
+	border: 1px solid var(--line-strong); border-radius: 9px; background-color: var(--field); color: var(--ink);
+	font: inherit; line-height: 1.6; box-shadow: none; transition: border-color .15s, box-shadow .15s;
 }
+#admnl-settings .admnl-card select { padding-block: 0; padding-inline: 12px 32px; background-position: left 10px center; }
+#admnl-settings .admnl-card textarea { resize: vertical; line-height: 1.75; }
+#admnl-settings .admnl-card input[dir="ltr"] { font-family: var(--mono); font-size: 12.5px; text-align: left; }
+#admnl-settings .admnl-card :is(input, textarea)::placeholder { color: var(--subtle); }
+#admnl-settings .admnl-card :is(input[type="text"], textarea, select):hover { border-color: color-mix(in srgb, var(--line-strong) 70%, var(--ink)); }
+#admnl-settings .admnl-card :is(input[type="text"], textarea, select):focus { border-color: var(--primary); box-shadow: var(--ring); outline: none; }
+#admnl-settings .admnl-card [aria-invalid="true"] { border-color: var(--danger) !important; }
 
-#optionino :is(.optionino-header, .optionino-section) {
-    background-color: var(--admino-settings-surface);
-    color: var(--admino-settings-text);
+.admnl-segment { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+#admnl-settings .admnl-segment label { position: relative; margin: 0; }
+#admnl-settings .admnl-segment input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.admnl-segment span { display: block; padding: 5px 14px; border-radius: 7px; color: var(--muted); font-weight: 600; white-space: nowrap; transition: background-color .15s, color .15s; }
+.admnl-segment label:hover span { color: var(--ink); }
+.admnl-segment input:checked + span { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgb(15 23 42 / .12); }
+.admnl-segment input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.admnl-switch { position: relative; display: inline-flex; flex: none; inline-size: 44px; block-size: 24px; vertical-align: middle; }
+#admnl-settings .admnl-switch input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.admnl-switch > span { inline-size: 100%; border-radius: 999px; background: var(--line-strong); transition: background-color .18s; }
+.admnl-switch > span::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 18px; block-size: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(15 23 42 / .25); transition: inset-inline-start .18s; }
+.admnl-switch input:checked + span { background: var(--primary); }
+.admnl-switch input:checked + span::after { inset-inline-start: 23px; }
+.admnl-switch input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--primary) 30%, transparent); outline-offset: 2px; }
+
+.admnl-color { display: inline-flex; align-items: center; gap: 8px; }
+#admnl-settings .admnl-color input[type="color"] { flex: none; inline-size: 42px; block-size: 42px; margin: 0; padding: 3px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--field); cursor: pointer; }
+#admnl-settings .admnl-color input[type="text"] { inline-size: 7.5rem; }
+
+.admnl-media { display: flex; align-items: flex-start; gap: 12px; }
+.admnl-media__preview { display: grid; place-items: center; flex: none; inline-size: 96px; block-size: 72px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: repeating-conic-gradient(var(--surface-soft) 0 25%, var(--surface) 0 50%) 0 0 / 14px 14px; color: var(--subtle); }
+.admnl-media__preview img { display: block; inline-size: auto; block-size: auto; max-inline-size: 100%; max-block-size: 100%; object-fit: contain; }
+.admnl-media__preview .admnl-icon { inline-size: 22px; block-size: 22px; }
+.admnl-media__body { display: grid; gap: 8px; flex: 1; min-inline-size: 0; }
+.admnl-media__actions { display: flex; align-items: center; gap: 4px; }
+#admnl-settings .admnl-media__clear { display: grid; place-items: center; inline-size: 38px; block-size: 38px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
+#admnl-settings .admnl-media__clear:hover { background: var(--danger-soft); color: var(--danger); }
+
+.admnl-code { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; direction: ltr; }
+#admnl-settings .admnl-code textarea { border: 0; border-radius: 0; font-family: var(--mono); font-size: 12.5px; text-align: left; }
+#admnl-settings .admnl-code .CodeMirror { block-size: max(360px, calc(100vh - 420px)); font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
+
+/* Buttons */
+#admnl-settings .admnl-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-block-size: 40px; margin: 0; padding: 0 16px; border: 1px solid transparent; border-radius: 9px; font: inherit; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: none; transition: background-color .15s, border-color .15s; }
+#admnl-settings .admnl-button--primary { background: var(--primary); color: var(--on-primary); }
+#admnl-settings .admnl-button--primary:hover { background: var(--primary-hover); color: var(--on-primary); }
+#admnl-settings .admnl-button--quiet { background: var(--surface); color: var(--ink); border-color: var(--line-strong); font-weight: 600; }
+#admnl-settings .admnl-button--quiet:hover { background: var(--surface-hover); color: var(--ink); }
+#admnl-settings .admnl-button--danger { background: var(--surface); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--surface)); }
+#admnl-settings .admnl-button--danger:hover { background: var(--danger-soft); border-color: var(--danger); }
+#admnl-settings .admnl-button:disabled { opacity: .55; cursor: not-allowed; }
+.admnl-transfer__import { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.admnl-transfer__import input[type="file"] { max-inline-size: 100%; color: var(--muted); font: inherit; font-size: 12px; }
+#admnl-settings .admnl-transfer__feedback { margin: 16px 0 0; padding: 10px 12px; border-radius: 9px; background: var(--danger-soft); color: var(--danger); font-weight: 600; }
+
+/* Side */
+.admnl-summary { padding: 18px; }
+.admnl-summary__head { display: flex; align-items: center; gap: 10px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+.admnl-summary__head > span { display: grid; place-items: center; flex: none; inline-size: 38px; block-size: 38px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); }
+.admnl-summary__head small { display: block; color: var(--muted); font-size: 11px; }
+.admnl-summary__head strong { display: block; color: var(--ink); font-size: 14px; }
+#admnl-settings .admnl-summary__list { list-style: none; display: grid; margin: 6px 0 0; }
+#admnl-settings .admnl-summary__list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 8px 0; border-block-end: 1px solid var(--line); }
+#admnl-settings .admnl-summary__list li:last-child { border-block-end: 0; }
+#admnl-settings .admnl-summary__list a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 12.5px; font-weight: 600; text-decoration: none; }
+#admnl-settings .admnl-summary__list a::before { content: ""; flex: none; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--line-strong); }
+#admnl-settings .admnl-summary__list li[data-on="true"] a::before { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
+#admnl-settings .admnl-summary__list a:hover { color: var(--primary); }
+.admnl-summary__list [data-summary-value] { color: var(--muted); font-size: 12px; text-align: end; }
+.admnl-save { display: grid; gap: 8px; }
+#admnl-settings .admnl-save .admnl-button { inline-size: 100%; min-block-size: 44px; }
+.admnl-save [data-feedback] { color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; }
+.admnl-save [data-feedback]:empty { display: none; }
+.admnl-save [data-feedback].is-success { color: var(--ok); }
+.admnl-save [data-feedback].is-error { color: var(--danger); }
+.admnl-support { display: grid; gap: 6px; padding: 14px 18px; }
+#admnl-settings .admnl-support p { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 12.5px; font-weight: 700; }
+.admnl-support p .admnl-icon { color: var(--primary); inline-size: 16px; block-size: 16px; }
+#admnl-settings .admnl-support a { color: var(--muted); font-size: 12px; }
+#admnl-settings .admnl-support a:hover { color: var(--primary); }
+
+/* Panels bring their own UI; give them room. */
+.admnl-panel { min-inline-size: 0; }
+
+@media (max-width: 1180px) {
+	.admnl-layout { grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+	.admnl-tabs { position: static; }
+	.admnl-main { grid-column: 2; grid-row: 1 / span 2; }
+	.admnl-side { grid-column: 1; grid-row: 2; position: static; }
 }
-
-#optionino :is(.optionino-header-title, .optionino-title-tab-options, .optionino-form-label) {
-    color: var(--admino-settings-text);
+@media (max-width: 782px) {
+	.wrap#admnl-settings, .rtl .wrap#admnl-settings { padding: 12px 10px 0; }
+	.admnl-head { flex-direction: column; align-items: flex-start; padding: 16px; }
+	.admnl-layout, .admnl-layout.is-wide { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; }
+	.admnl-main, .admnl-layout.is-wide .admnl-main { grid-column: auto; grid-row: auto; }
+	.admnl-tabs { display: flex; overflow-x: auto; padding: 6px; scrollbar-width: none; }
+	.admnl-tabs > p { display: none; }
+	#admnl-settings .admnl-tabs a { flex: none; min-block-size: 38px; padding: 7px 12px; }
+	.admnl-side, .admnl-layout.is-wide .admnl-side { display: contents; }
+	.admnl-summary, .admnl-support { display: none; }
+	.admnl-save { position: sticky; inset-block-end: 0; z-index: 5; margin-inline: -10px; padding: 10px; border-block-start: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); }
+	.admnl-card__head { padding: 16px 16px 14px; }
+	.admnl-card__body { padding-inline: 16px; }
+	.admnl-field { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+	.admnl-field--switch { grid-template-columns: minmax(0, 1fr) auto; }
+	.admnl-field__control { align-items: flex-start; }
+	.admnl-transfer__import { justify-content: flex-start; }
 }
-
-#optionino :is(.optionino-desc-tab-options, .optionino-box-option > p) {
-    color: var(--admino-settings-muted);
-}
-
-#optionino .optionino-section .tablinks {
-    color: var(--admino-settings-text);
-}
-
-#optionino .optionino-section :is(.optionino-input, select, textarea):not(.CodeMirror *) {
-    background-color: var(--admino-settings-surface);
-    border-color: var(--admino-settings-border);
-    color: var(--admino-settings-text);
-}
-
-#optionino .optionino-section :is(.optionino-input, select, textarea):not(.CodeMirror *):focus {
-    border-color: var(--admino-settings-accent);
-}
-
-#optionino .admino-menu-editor {
-    --admino-me-text: var(--admino-settings-text);
-    --admino-me-muted: var(--admino-settings-muted);
-    --admino-me-border: var(--admino-settings-border);
-    --admino-me-surface: var(--admino-settings-surface);
-    --admino-me-soft: var(--admino-settings-soft);
-}
-
-#optionino .admino-rm {
-    --rm-bg: var(--admino-settings-bg);
-    --rm-surface: var(--admino-settings-surface);
-    --rm-surface-2: var(--admino-settings-raised);
-    --rm-text: var(--admino-settings-text);
-    --rm-muted: var(--admino-settings-muted);
-    --rm-border: var(--admino-settings-border);
-    --rm-accent: var(--admino-settings-accent);
-}
-
-/* Dark mode changes colors only; each settings tab owns its layout. */
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.optionino-section .tablinks:hover, .optionino-section .tablinks.active) {
-    background-color: var(--admino-settings-soft);
-    border-color: var(--admino-settings-border);
-    border-right-color: var(--admino-settings-accent);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.optionino-section .tablinks:hover, .optionino-section .tablinks.active) svg {
-    stroke: var(--admino-settings-accent);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(h1, h2, h3, h4, h5, h6, .admino-me-item-name strong, .admino-welcome-preview-label):not(.admino-welcome-preview-card *) {
-    color: var(--admino-settings-text);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(a, .button-link) {
-    color: var(--admino-settings-accent);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.description, .admino-me-header p, .admino-me-field label, .admino-me-folder-main small, .admino-me-item-name code, .admino-welcome-settings-heading span, .admino-welcome-preview-label small, .admino-welcome-preview-help) {
-    color: var(--admino-settings-muted);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.button, .admino-me-drag, .admino-me-image-preview) {
-    background-color: var(--admino-settings-raised);
-    border-color: var(--admino-settings-border);
-    color: var(--admino-settings-text);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .button-primary {
-    background-color: var(--optionino-main-color, #6f46bb);
-    border-color: var(--optionino-main-color, #6f46bb);
-    color: #fff;
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.button:disabled, .button.disabled) {
-    background-color: var(--admino-settings-soft) !important;
-    border-color: var(--admino-settings-border) !important;
-    color: var(--admino-settings-muted) !important;
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-header, .admino-me-section, .admino-me-item, .admino-me-folder, .admino-me-enable, .admino-me-count, .admino-custom-css-editor, .admino-custom-css-editor__heading, .admino-welcome-preview-wrap, #container-admino_custom_welcome_box-0) {
-    background: var(--admino-settings-surface);
-    border-color: var(--admino-settings-border) !important;
-    color: var(--admino-settings-text);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-item:hover, .admino-me-folder:hover, .admino-me-item-name code, .admino-me-subgroup-heading code) {
-    background-color: var(--admino-settings-soft);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-remove-icon, .admino-me-delete-folder) {
-    background: var(--admino-settings-raised) !important;
-    border-color: #75434c !important;
-    color: #fca5a5 !important;
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-me-reset-button {
-    color: #fca5a5 !important;
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-status.is-success) {
-    color: #86efac;
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-me-status.is-error {
-    color: #fca5a5;
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-welcome-settings-heading {
-    border-color: var(--admino-settings-border);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-welcome-preview-stage {
-    background-color: var(--admino-settings-bg);
-    background-image: none;
-    border-color: var(--admino-settings-border);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-welcome-preview-wrap {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
-}
-
-:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .optionino-section img[src*="/admino-type.png"] {
-    filter: invert(1) hue-rotate(180deg) brightness(1.15) saturate(.9);
+@media (prefers-reduced-motion: reduce) {
+	#admnl-settings :is(.admnl-tabs, .admnl-card, .admnl-side) * { transition: none !important; }
 }

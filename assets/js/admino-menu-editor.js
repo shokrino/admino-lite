@@ -6,7 +6,6 @@
         var saved = (window.adminoMenuEditor && window.adminoMenuEditor.saved) || {};
         var folders = root.querySelector('#admino-me-folders');
         var top = root.querySelector('#admino-me-top-list');
-        var saveButton = root.querySelector('#admino-me-save');
         var savedSnapshot = '';
         var saveInProgress = false;
         var dragged = null;
@@ -238,26 +237,28 @@
             });
             return output;
         }
-        function updateSaveButton() {
-            saveButton.disabled = saveInProgress || JSON.stringify(collect()) === savedSnapshot;
+        function isDirty() {
+            return !saveInProgress && JSON.stringify(collect()) !== savedSnapshot;
         }
-        saveButton.addEventListener('click', function () {
-            if (saveInProgress || saveButton.disabled) return;
+        function updateSaveButton() {
+            if (window.AdminoSettings) window.AdminoSettings.changed();
+        }
+        function save() {
             var snapshot = JSON.stringify(collect());
             saveInProgress = true;
-            updateSaveButton();
-            saveButton.classList.add('is-loading');
-            setStatus('در حال ذخیره تنظیمات...', 'loading');
+            setStatus('در حال ذخیره تنظیمات منو...', 'loading');
             var body = new URLSearchParams(); body.append('action', 'admino_save_menu_editor'); body.append('security', (window.adminoMenuEditor || {}).nonce || ''); body.append('settings', snapshot);
-            fetch((window.adminoMenuEditor || {}).ajaxUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: body.toString(), credentials: 'same-origin' }).then(function (response) { if (!response.ok) throw new Error('http'); return response.json(); }).then(function (response) {
-                if (response.success) savedSnapshot = snapshot;
-                setStatus(response.success ? (response.data.message || 'ذخیره شد') : (response.data && response.data.message || 'خطا در ذخیره‌سازی'), response.success ? 'success' : 'error');
-            }).catch(function () { setStatus('ارتباط با سرور برقرار نشد؛ دوباره تلاش کنید.', 'error'); }).finally(function () {
+            return fetch((window.adminoMenuEditor || {}).ajaxUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: body.toString(), credentials: 'same-origin' }).then(function (response) { if (!response.ok) throw new Error('ارتباط با سرور برقرار نشد؛ دوباره تلاش کنید.'); return response.json(); }).then(function (response) {
+                if (!response.success) throw new Error(response.data && response.data.message || 'ذخیره منو انجام نشد.');
+                savedSnapshot = snapshot;
+                setStatus(response.data.message || 'ذخیره شد', 'success');
+            }).catch(function (error) {
+                setStatus(error.message, 'error');
+                throw error;
+            }).finally(function () {
                 saveInProgress = false;
-                saveButton.classList.remove('is-loading');
-                updateSaveButton();
             });
-        });
+        }
         root.querySelector('#admino-me-reset').addEventListener('click', function () {
             if (!window.confirm('همه تغییرات ذخیره‌شده منو حذف و ساختار پیش‌فرض وردپرس بازیابی شود؟')) return;
             var button = this;
@@ -279,6 +280,6 @@
         setEditorState(root.querySelector('#admino-me-enabled').checked);
         refreshFolderOptions();
         savedSnapshot = JSON.stringify(collect());
-        updateSaveButton();
+        if (window.AdminoSettings) window.AdminoSettings.register('menu_editor', { isDirty: isDirty, save: save });
     });
 }());

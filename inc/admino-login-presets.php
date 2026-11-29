@@ -159,17 +159,3 @@ function admino_login_logo_register_home_link() {
     add_filter( 'login_headertext', 'admino_login_logo_home_text', 99 );
 }
 add_action( 'login_init', 'admino_login_logo_register_home_link' );
-
-function admino_login_presets_settings_assets() {
-    if ( ! isset( $_GET['page'] ) || 'admnl_option_settings' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
-        return;
-    }
-    wp_enqueue_script(
-        'admino-login-preset-settings',
-        ADMNL_ASSETS . '/js/admino-login-preset-settings.js',
-        array(),
-        ADMNL_VERSION . '-login-preset-settings-1',
-        true
-    );
-}
-add_action( 'admin_enqueue_scripts', 'admino_login_presets_settings_assets', 30 );

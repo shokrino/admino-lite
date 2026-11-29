@@ -2,7 +2,7 @@
 /**
  * Admino Lite - Role Manager.
  *
- * Complex role data is kept outside Optionino's autoloaded option while the
+ * Complex role data is kept outside the autoloaded admnl_option array while the
  * interface itself remains an Admino settings tab.
  */
 defined( 'ABSPATH' ) || exit;

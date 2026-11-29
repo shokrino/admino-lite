@@ -51,19 +51,7 @@ function admino_dashboard_body_classes( $classes ) {
 }
 add_filter( 'admin_body_class', 'admino_dashboard_body_classes' );
 
-function admino_auto_dark_is_settings_page() {
-    return isset( $_GET['page'] ) && 'admnl_option_settings' === sanitize_key( wp_unslash( $_GET['page'] ) );
-}
-
 function admino_auto_dark_enqueue_assets() {
-    if ( admino_auto_dark_is_settings_page() ) {
-        wp_enqueue_style(
-            'admino-settings',
-            ADMNL_ASSETS . '/css/admino-settings.css',
-            array(),
-            ADMNL_VERSION . '-settings-boundary-1'
-        );
-    }
     if ( ! admino_auto_dark_dashboard_enabled() ) {
         return;
     }

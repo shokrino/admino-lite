@@ -4,9 +4,9 @@
     var cfg = window.adminoWelcomePreview || {};
     var tab;
     var frame = 0;
-    function field(id) { return document.getElementById(id); }
+    function field(id) { return document.getElementById('admnl-field-' + id); }
     function value(id, fallback) {
-        var el = field(id);
+        var el = field(id) || document.querySelector('input[name="settings[' + id + ']"]:checked');
         if (!el) return fallback === undefined ? '' : fallback;
         if (el.type === 'checkbox') return el.checked;
         return typeof el.value === 'string' ? el.value.trim() : (fallback === undefined ? '' : fallback);
@@ -18,16 +18,6 @@
         var map = { sparkles: 'dashicons-star-filled', rocket: 'dashicons-performance', support: 'dashicons-sos', website: 'dashicons-admin-site-alt3', shield: 'dashicons-shield-alt', code: 'dashicons-editor-code', heart: 'dashicons-heart', user: 'dashicons-admin-users' };
         return map[icon] || map.sparkles;
     }
-    function createHeading(id, title, desc) {
-        var target = field(id);
-        if (!target) return;
-        target = target.closest('.optionino-box-option') || target.parentNode;
-        if (!target || (target.previousElementSibling && target.previousElementSibling.classList.contains('admino-welcome-settings-heading'))) return;
-        var heading = document.createElement('div');
-        heading.className = 'admino-welcome-settings-heading';
-        heading.innerHTML = '<strong>' + title + '</strong><span>' + desc + '</span>';
-        target.parentNode.insertBefore(heading, target);
-    }
     function createPreview() {
         if (!tab || tab.querySelector('.admino-welcome-preview-wrap')) return;
         var wrap = document.createElement('div');
@@ -38,7 +28,7 @@
             '<div class="admino-welcome-preview-actions"><span class="admino-welcome-preview-button admino-welcome-preview-primary"></span><span class="admino-welcome-preview-button admino-welcome-preview-secondary"></span></div></div>' +
             '<div class="admino-welcome-preview-visual"><div class="admino-welcome-preview-ring"></div><div class="admino-welcome-preview-icon"><img class="admino-welcome-preview-custom-icon" alt=""><span class="dashicons"></span></div></div></div></div>' +
             '<p class="admino-welcome-preview-help">تغییرات پیش‌نمایش فوری‌اند؛ برای اعمال روی سایت، تنظیمات را ذخیره کنید.</p>';
-        var anchor = document.getElementById('container-admino_custom_welcome_box-0');
+        var anchor = tab.querySelector('[data-card="welcome-toggle"]');
         if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
         else tab.insertBefore(wrap, tab.firstChild);
         var logo = wrap.querySelector('.admino-welcome-preview-logo');
@@ -62,7 +52,6 @@
         if (!card || !wrap) return;
         var enabled = !!value('admino_custom_welcome_box', false);
         wrap.hidden = !enabled;
-        tab.querySelectorAll('.admino-welcome-settings-heading').forEach(function (heading) { heading.hidden = !enabled; });
         var accent = value('welcome_accent_color', '#6f46bb') || '#6f46bb';
         card.style.setProperty('--preview-accent', accent);
         card.style.setProperty('--preview-bg', resolvedColor('welcome_bg_color', '#ffffff', '#171a21'));
@@ -120,15 +109,10 @@
         frame = window.requestAnimationFrame(updatePreviewNow);
     }
     document.addEventListener('DOMContentLoaded', function () {
-        tab = document.getElementById('custom_welcome_tab');
+        tab = document.querySelector('#admnl-settings [data-section="welcome"]');
         if (!tab) return;
-        createHeading('welcome_eyebrow', 'محتوا و برندینگ', 'متن‌ها، لوگو و هویت اصلی باکس خوش‌آمدگویی را تنظیم کنید.');
-        createHeading('welcome_primary_text', 'دکمه‌ها و اکشن‌ها', 'مسیرهای مهم را به شکل روشن و سریع در اختیار کاربر بگذارید.');
-        createHeading('welcome_accent_color', 'طراحی و ظاهر', 'رنگ‌های کارت و دکمه‌ها را با هویت برند خود هماهنگ کنید.');
-        createHeading('welcome_role_scope', 'نمایش و دسترسی', 'مخاطبان، پنل پیش‌فرض وردپرس و امکان بستن پیام را کنترل کنید.');
         createPreview(); updatePreviewNow();
         tab.addEventListener('input', updatePreview, true);
         tab.addEventListener('change', updatePreview, true);
-        document.addEventListener('wp-color-picker-change', updatePreview, true);
     });
 }());

@@ -4,8 +4,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Admino Menu Editor.
  *
- * The editor intentionally stores its data inside the existing Optionino
- * option, while using a dedicated endpoint for the nested menu structure.
+ * The editor stores its data under the `admino_menu_editor` key of the
+ * `admnl_option` option and saves through its own endpoint, which the
+ * settings page calls from its single save button.
  */
 
 function admino_menu_editor_data() {
@@ -319,17 +320,11 @@ function admino_menu_editor_menu_order( $order ) {
     return $order;
 }
 
-function admino_menu_editor_save() {
-    check_ajax_referer( 'admino_menu_editor_nonce', 'security' );
-    if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( array( 'message' => __( 'شما اجازه تغییر منوی پیشخوان را ندارید.', ADMNL_TEXTDOMAIN ) ), 403 );
-    }
-
-    $raw = isset( $_POST['settings'] ) && is_string( $_POST['settings'] ) ? json_decode( wp_unslash( $_POST['settings'] ), true ) : null;
-    if ( ! is_array( $raw ) ) {
-        wp_send_json_error( array( 'message' => __( 'داده‌های منو معتبر نیستند.', ADMNL_TEXTDOMAIN ) ), 400 );
-    }
-
+/**
+ * Sanitize a menu editor structure (from the editor or a settings backup).
+ */
+function admino_menu_editor_clean( $raw ) {
+    $raw = is_array( $raw ) ? $raw : array();
     $clean = array(
         'enabled' => ! empty( $raw['enabled'] ) ? 'true' : 'false',
         'schema_version' => 2,
@@ -384,6 +379,20 @@ function admino_menu_editor_save() {
             );
         }
     }
+    return $clean;
+}
+
+function admino_menu_editor_save() {
+    check_ajax_referer( 'admino_menu_editor_nonce', 'security' );
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( array( 'message' => __( 'شما اجازه تغییر منوی پیشخوان را ندارید.', ADMNL_TEXTDOMAIN ) ), 403 );
+    }
+
+    $raw = isset( $_POST['settings'] ) && is_string( $_POST['settings'] ) ? json_decode( wp_unslash( $_POST['settings'] ), true ) : null;
+    if ( ! is_array( $raw ) ) {
+        wp_send_json_error( array( 'message' => __( 'داده‌های منو معتبر نیستند.', ADMNL_TEXTDOMAIN ) ), 400 );
+    }
+    $clean = admino_menu_editor_clean( $raw );
 
     $options = get_option( 'admnl_option', array() );
     if ( ! is_array( $options ) ) $options = array();
@@ -414,8 +423,7 @@ function admino_menu_editor_reset() {
 }
 
 function admino_menu_editor_enqueue( $hook ) {
-    if ( ! isset( $_GET['page'] ) || sanitize_key( $_GET['page'] ) !== 'admnl_option_settings' ) return;
-    wp_enqueue_media();
+    if ( 'toplevel_page_admnl_option_settings' !== $hook ) return;
     wp_enqueue_style( 'admino-menu-editor', ADMNL_ASSETS . '/css/admino-menu-editor.css', array(), ADMNL_VERSION . '-save-state-1' );
     wp_enqueue_script( 'admino-menu-editor', ADMNL_ASSETS . '/js/admino-menu-editor.js', array(), ADMNL_VERSION . '-save-state-1', true );
     wp_localize_script( 'admino-menu-editor', 'adminoMenuEditor', array(

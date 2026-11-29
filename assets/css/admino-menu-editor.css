@@ -343,21 +343,7 @@
     border-radius: 7px;
 }
 
-/* Optionino assigns its own font directly to text inputs. Menu and folder
- * titles must follow the active Admino/dashboard font instead. */
-.optionino-section .admino-menu-editor input.admino-me-title,
-.optionino-section .admino-menu-editor input.admino-me-title::placeholder,
-.optionino-section .admino-menu-editor input.admino-me-folder-title,
-.optionino-section .admino-menu-editor input.admino-me-folder-title::placeholder {
-    font-family: var(--admino-lite-font-family-name, sans-serif) !important;
-}
 
-.optionino-section .admino-menu-editor input.admino-me-folder-title:focus,
-.optionino-section .admino-menu-editor input.admino-me-folder-title:focus-visible {
-    border-color: var(--admino-me-muted) !important;
-    box-shadow: 0 0 0 1px var(--admino-me-muted) !important;
-    outline: none !important;
-}
 
 .admino-me-icon-field {
     min-width: 235px;

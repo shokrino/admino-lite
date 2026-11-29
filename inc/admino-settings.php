@@ -1,11 +1,15 @@
 <?php
 /**
- * Lightweight settings access and versioned defaults for Admino Lite.
+ * Settings access and versioned defaults for Admino Lite.
+ *
+ * Every release reads and writes the same `admnl_option` array, so updates
+ * never move or rename stored settings.
  */
 defined( 'ABSPATH' ) || exit;
 
 function admnl_options( $field ) {
-    return optionino_get( 'admnl_option', $field );
+    $options = get_option( 'admnl_option', array() );
+    return is_array( $options ) && ( is_string( $field ) || is_int( $field ) ) && array_key_exists( $field, $options ) ? $options[ $field ] : null;
 }
 
 function admnl_settings_defaults() {
@@ -16,6 +20,10 @@ function admnl_settings_defaults() {
     return $defaults;
 }
 
+/**
+ * Add defaults for keys a site has never saved. Existing values are never
+ * overwritten; the version flag keeps this to one check per release.
+ */
 function admnl_initialize_options() {
     $version = ADMNL_VERSION . '-defaults-3';
     if ( $version === get_option( 'admnl_defaults_version', '' ) ) {
@@ -27,7 +35,7 @@ function admnl_initialize_options() {
     $changed = false;
     foreach ( admnl_settings_defaults() as $key => $default ) {
         if ( ! array_key_exists( $key, $saved ) ) {
-            $saved[$key] = is_bool( $default ) ? ( $default ? 'true' : 'false' ) : $default;
+            $saved[ $key ] = is_bool( $default ) ? ( $default ? 'true' : 'false' ) : $default;
             $changed = true;
         }
     }
@@ -37,39 +45,9 @@ function admnl_initialize_options() {
     update_option( 'admnl_defaults_version', $version, true );
 }
 
-function admnl_maybe_load_settings() {
-    if ( ! is_admin() || ! current_user_can( 'manage_options' ) ) {
-        return;
-    }
-    if ( wp_doing_ajax() ) {
-        $action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? wp_unslash( $_REQUEST['action'] ) : '';
-        $dev_name = isset( $_POST['dev_name'] ) && is_string( $_POST['dev_name'] ) ? wp_unslash( $_POST['dev_name'] ) : '';
-        if ( 'save_optionino_data' !== $action || 'admnl_option' !== $dev_name ) {
-            return;
-        }
-    } elseif ( ! isset( $_GET['page'] ) || ! is_string( $_GET['page'] ) || 'admnl_option_settings' !== wp_unslash( $_GET['page'] ) ) {
-        return;
-    }
-    require_once __DIR__ . '/optionino-config.php';
-}
-
 admnl_initialize_options();
-OPTNNO::set_config('admnl_option',array(
-    'defaults_managed_externally' => true,
-    'dev_title' => 'تنظیمات ادمینو',
-    'dev_version' => ADMNL_VERSION,
-    'logo_url' => ADMNL_ASSETS.'/img/admino-type.png',
-    'dev_textdomain' => ADMNL_TEXTDOMAIN,
-    'menu_type' => 'menu',
-    'menu_title' => 'ادمینو لایت',
-    'page_title' => 'ادمینو',
-    'page_capability' => 'manage_options',
-    'page_slug' => 'admnl_option'.'_settings',
-    'icon_url' => admnl_options('admin_style') !== "off" ? ADMNL_ASSETS.'/img/admino-19px.png' : '',
-    'menu_priority' => 99,
-    'admin_bar' => false,
-    'admin_bar_priority' => null,
-    'admin_bar_icon' => 'dashicons-menu',
-));
 
-add_action( 'init', 'admnl_maybe_load_settings', 5 );
+if ( is_admin() ) {
+    require_once __DIR__ . '/settings/class-admnl-settings.php';
+    ADMNL_Settings::init();
+}

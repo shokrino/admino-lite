@@ -53,6 +53,8 @@ Yes — when dark theme is active, the classic editor & block editor both get da
 * Fixed dashboard menu ordering, role access persistence and multiple UI compatibility issues
 * Removed disconnected legacy update code, unused assets and redundant settings initialization
 * Scoped settings scripts and loaded their dependencies only on registered settings pages
+* New built-in settings page replaces the bundled Optionino framework; existing settings are kept as they are and other plugins that bundle Optionino are no longer affected
+* Added settings backup, restore and reset; menu editor and role changes now save with the main save button
 
 = 1.1.0 =
 * Added **enable/disable Persian font** option for admin & login

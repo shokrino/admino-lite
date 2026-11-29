@@ -21,12 +21,11 @@ function admino_menu_editor_image_field( $value, $class = 'admino-me-icon-url', 
 ?>
 <div class="admino-menu-editor" id="admino-menu-editor">
     <div class="admino-me-header">
-        <div class="admino-me-header-copy"><h2>ویرایشگر منوی پیشخوان</h2><p>برای جابه‌جایی، دستگیره کنار هر آیتم را بکشید؛ با صفحه‌کلید نیز می‌توانید روی دستگیره رفته و از Alt + جهت بالا یا پایین استفاده کنید. تغییرات پس از فشردن دکمه ذخیره اعمال می‌شوند.</p></div>
+        <div class="admino-me-header-copy"><h2>ویرایشگر منوی پیشخوان</h2><p>برای جابه‌جایی، دستگیره کنار هر آیتم را بکشید؛ با صفحه‌کلید نیز می‌توانید روی دستگیره رفته و از Alt + جهت بالا یا پایین استفاده کنید. تغییرات با دکمه «ذخیره تغییرات» اعمال می‌شوند.</p></div>
         <div class="admino-me-header-controls">
             <label class="admino-me-enable" for="admino-me-enabled"><input type="checkbox" id="admino-me-enabled" <?php checked( admino_menu_editor_enabled() ); ?>> <span>فعال‌سازی ویرایشگر منو</span></label>
             <div class="admino-me-toolbar">
                 <div class="admino-me-toolbar-actions">
-                    <button type="button" class="button button-primary" id="admino-me-save" disabled><span class="dashicons dashicons-yes" aria-hidden="true"></span>ذخیره تنظیمات منو</button>
                     <button type="button" class="button admino-me-reset-button" id="admino-me-reset"><span class="dashicons dashicons-undo" aria-hidden="true"></span>بازنشانی به حالت اولیه</button>
                 </div>
                 <span id="admino-me-status" class="admino-me-status" role="status" aria-live="polite"></span>

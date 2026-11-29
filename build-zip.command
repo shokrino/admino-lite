@@ -12,7 +12,6 @@ BRAND="shokrino"
 
 # Paths (relative to plugin root) left OUT of the zip.
 EXCLUDE=(
-    inc/optionino-framework/README.md
 )
 
 # ionCube: only these files are encoded; everything else is copied as-is.
@@ -26,7 +25,8 @@ ENCODE=(
 PHP_TARGETS=( 74 81 82 83 84 )
 
 # Encoder generation. Empty = newest found (15.0). Set "14.0" if the server loader is older.
-ENCODER_GEN=""
+# gen 14 runs on BOTH ionCube Loader 14 and 15 (15 is backward-compatible); gen 15 needs Loader 15.
+ENCODER_GEN="14.0"
 
 # Extra encoder flags, e.g. ( --obfuscate all --optimise max ).
 ENCODER_OPTS=(
@@ -51,7 +51,7 @@ zip_file="$(dirname "$root")/$PLUGIN${BRAND:+-$BRAND}${version:+-V$version}.zip"
 
 # 1) Copy plugin to a staging dir, minus EXCLUDE and junk.
 rsync_args=( -a --prune-empty-dirs )
-for path in "${EXCLUDE[@]}"; do rsync_args+=( --exclude "/${path#/}" ); done
+for path in ${EXCLUDE[@]+"${EXCLUDE[@]}"}; do rsync_args+=( --exclude "/${path#/}" ); done
 for pattern in "${JUNK[@]}"; do rsync_args+=( --exclude "$pattern" ); done
 
 stage="$(mktemp -d)"
