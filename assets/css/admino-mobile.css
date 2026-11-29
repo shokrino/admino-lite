@@ -1,0 +1,309 @@
+/* Opt-in layouts use WordPress's existing menu and form controls. */
+@media screen and (max-width: 782px) {
+    body.admino-mobile-enabled {
+        --admino-mobile-menu-width: min(280px, calc(100vw - 48px));
+    }
+
+    body.admino-mobile-enabled #wpadminbar {
+        position: fixed !important;
+        top: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 46px !important;
+        border-radius: 0 !important;
+    }
+
+    body.admino-mobile-enabled #wpadminbar .quicklinks > ul > li > .ab-item {
+        box-sizing: border-box;
+        height: 46px !important;
+        min-height: 44px;
+    }
+
+    body.admino-mobile-enabled #wpadminbar #wp-admin-bar-menu-toggle > .ab-item {
+        min-width: 48px;
+    }
+
+    body.wp-admin.admino-mobile-enabled #adminmenumain :is(#adminmenuwrap, #adminmenuback) {
+        display: none !important;
+        width: var(--admino-mobile-menu-width) !important;
+    }
+
+    body.wp-admin.admino-mobile-enabled .wp-responsive-open #adminmenumain #adminmenuwrap {
+        display: block !important;
+    }
+
+    body.wp-admin.admino-mobile-enabled #adminmenumain #adminmenuwrap {
+        position: fixed !important;
+        top: 46px !important;
+        bottom: 0;
+        inset-inline-start: 0 !important;
+        inset-inline-end: auto !important;
+        z-index: 9990;
+        box-sizing: border-box;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body.admino-mobile-enabled.admino-preset-glass #adminmenumain #adminmenuwrap {
+        background: var(--admino-glass-surface-solid, #fff) !important;
+    }
+
+    body.wp-admin.admino-mobile-enabled #adminmenumain #adminmenu {
+        position: relative !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    body.wp-admin.admino-mobile-enabled #adminmenumain #adminmenu li.menu-top {
+        width: 100% !important;
+    }
+
+    body.wp-admin.admino-mobile-enabled #adminmenumain #adminmenu a.menu-top {
+        gap: 8px;
+        min-height: 44px !important;
+    }
+
+    body.wp-admin.admino-mobile-enabled #adminmenumain #adminmenu div.wp-menu-image {
+        position: static !important;
+        float: none !important;
+        flex-shrink: 0;
+        margin: 0 !important;
+    }
+
+    body.admino-mobile-enabled #adminmenu a.menu-top,
+    body.admino-mobile-enabled #adminmenu .wp-submenu a {
+        box-sizing: border-box;
+        min-height: 44px;
+    }
+
+    body.admino-mobile-enabled #adminmenu .wp-submenu {
+        box-sizing: border-box;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    body.admino-mobile-enabled #wpwrap.wp-responsive-open #wpbody {
+        left: 0;
+        right: 0;
+    }
+
+    /* Glass already reserves toolbar space on the body. */
+    body.wp-admin.admino-mobile-enabled.admino-preset-glass:not(.block-editor-page) #wpbody {
+        padding-top: 0 !important;
+    }
+
+    body.admino-mobile-enabled:not(.block-editor-page) #wpcontent {
+        margin-inline: 0 !important;
+        padding-inline: 10px !important;
+    }
+
+    body.admino-mobile-enabled:not(.block-editor-page) #wpbody-content > .wrap {
+        margin-inline: 0 !important;
+    }
+
+    body.admino-mobile-enabled:is(.edit-php, .plugins-php) .subsubsub {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    body.admino-mobile-enabled:is(.edit-php, .plugins-php) #posts-filter .tablenav {
+        height: auto;
+        min-height: 44px;
+        display: flow-root;
+    }
+
+    body.admino-mobile-enabled:is(.edit-php, .plugins-php) #posts-filter .tablenav .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-block: 6px;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled:is(.edit-php, .plugins-php) #posts-filter .tablenav select {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled:is(.edit-php, .plugins-php) .wp-list-table :is(.column-primary, .plugin-description) {
+        overflow-wrap: anywhere;
+    }
+
+    body.admino-mobile-enabled:is(.post-php, .post-new-php):not(.block-editor-page) :is(#poststuff, #post-body, #post-body-content, .postbox-container) {
+        min-width: 0 !important;
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.optionino-header, .optionino-section) {
+        box-sizing: border-box;
+        padding: 14px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .optionino-section {
+        flex-direction: column !important;
+        gap: 14px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.tab, .optionino-tab-content-outer, .tabcontent) {
+        box-sizing: border-box;
+        width: 100% !important;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tab {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tab-information {
+        width: 100%;
+        padding: 8px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tab .tablinks {
+        flex: 1 1 140px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tabcontent {
+        padding: 12px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.optionino-button-set-box, .optionino-options-save-box) {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(.optionino-button-label, .submit-optionino) {
+        box-sizing: border-box;
+        min-height: 44px;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino :is(textarea, .CodeMirror) {
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .optionino-tab-titles-box {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    body.admino-mobile-enabled.toplevel_page_admnl_option_settings #optionino .tablinks > svg {
+        flex-shrink: 0;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 0;
+        float: none;
+    }
+
+    /* The desktop sidebar's tall background must not create vertical scrolling. */
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs::after {
+        content: none;
+        display: none;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs li {
+        flex: 0 0 auto;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs li a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-sizing: border-box;
+        min-width: 52px;
+        min-height: 52px;
+        padding: 12px 16px;
+        text-indent: 0;
+        white-space: nowrap;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs li a::before {
+        position: static;
+        flex-shrink: 0;
+        width: auto;
+        height: auto;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data ul.wc-tabs li a span {
+        display: inline;
+        width: auto;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #woocommerce-product-data .panel {
+        width: 100%;
+        float: none;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .toolbar {
+        display: flow-root;
+        height: auto;
+        overflow: visible;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .toolbar :is(select, .button) {
+        max-width: 100%;
+        min-height: 36px;
+        margin-block: 4px;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .variations-pagenav {
+        float: none;
+        clear: both;
+        max-width: 100%;
+        margin-block: 8px;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .woocommerce_variation h3 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .woocommerce_variation h3 select {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .woocommerce_variable_attributes .form-row {
+        box-sizing: border-box;
+        float: none;
+        clear: both;
+        width: 100%;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .form-row > :is(input[type="text"], input[type="number"], select, textarea, .select2-container) {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    body.admino-mobile-enabled.admino-mobile-product #variable_product_options .downloadable_files {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}

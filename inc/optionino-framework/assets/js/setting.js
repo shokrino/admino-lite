@@ -1,6 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
-  const tabContents = document.querySelectorAll('.tabcontent');
-  const tabLinks = document.querySelectorAll('.tablinks');
+  const OPTNNO = document.getElementById('optionino');
+  if (!OPTNNO) return;
+  const tabContents = OPTNNO.querySelectorAll('.tabcontent');
+  const tabLinks = OPTNNO.querySelectorAll('.tablinks');
   if (tabContents.length > 0 && tabLinks.length > 0) {
     tabContents[0].style.display = "block";
     tabLinks[0].classList.add("active");
@@ -22,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function() {
       var maybe = JSON.parse(String(fieldId).replace(/&quot;/g,'"'));
       if (Array.isArray(maybe) && maybe.length >= 1 && typeof maybe[0] === 'string') fieldId = maybe[0];
     } catch(e){}
-    var radio = document.querySelector('input[name="'+fieldId+'"]:checked');
+    var radio = OPTNNO.querySelector('input[name="'+fieldId+'"]:checked');
     if (radio) return String(radio.value);
     var el = document.getElementById(fieldId);
     if (!el) return "";
@@ -96,12 +98,11 @@ document.addEventListener("DOMContentLoaded", function() {
     box.style.display = visible ? 'flex' : 'none';
   }
   function applyConditions(){
-    const boxes = document.querySelectorAll('.optionino-conditional-option[data-require], .optionino-conditional-option[data-require-0]');
+    const boxes = OPTNNO.querySelectorAll('.optionino-conditional-option[data-require], .optionino-conditional-option[data-require-0]');
     if (!boxes.length) return;
     boxes.forEach(updateFieldVisibility);
   }
 
-  const OPTNNO = document.getElementById('optionino');
   const form = document.getElementById('save-options-optionino');
   if (form) {
     const errorText = form.querySelector('.error-text');
@@ -111,13 +112,16 @@ document.addEventListener("DOMContentLoaded", function() {
       if (OPTNNO) OPTNNO.classList.add('loading');
       if (errorText) errorText.style.display = 'none';
       if (successText) successText.style.display = 'none';
+      if (window.adminoCustomCssEditor && window.adminoCustomCssEditor.codemirror && typeof window.adminoCustomCssEditor.codemirror.save === 'function') {
+        window.adminoCustomCssEditor.codemirror.save();
+      }
       let formData = new FormData(form);
       const checkboxes = form.querySelectorAll('input[type="checkbox"]');
       checkboxes.forEach(function(checkbox){
         const checkboxName = checkbox.name;
         if (!formData.has(checkboxName)) formData.set(checkboxName, 'off');
       });
-      const repeaterFields = document.querySelectorAll('.optionino-repeater-field[data-repeater-name]');
+      const repeaterFields = form.querySelectorAll('.optionino-repeater-field[data-repeater-name]');
       repeaterFields.forEach(function(repeaterField){
         const repeaterName = repeaterField.getAttribute('data-repeater-name');
         const repeaterValues = collectRepeaterValues(repeaterField);
@@ -177,11 +181,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function updateAll(){ applyConditions(); }
   updateAll();
-  document.addEventListener('change', updateAll, true);
-  const mo = new MutationObserver(function(){ updateAll(); });
-  mo.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['checked','value']});
+  OPTNNO.addEventListener('change', updateAll, true);
+  if (window.MutationObserver) {
+    const mo = new MutationObserver(function(){ updateAll(); });
+    mo.observe(OPTNNO, {subtree:true, childList:true, attributes:true, attributeFilter:['checked','value']});
+  }
 
-  document.addEventListener('click', function(event) {
+  OPTNNO.addEventListener('click', function(event) {
     if (event.target.classList.contains('optionino-add-repeater-item')) {
       event.preventDefault();
       const field = event.target.closest('.optionino-repeater-field');
@@ -198,9 +204,7 @@ document.addEventListener("DOMContentLoaded", function() {
           if (input.type === 'checkbox' || input.type === 'radio') { input.checked = false; } else { input.value = ''; }
         });
       } else {
-        newItem = document.createElement('div');
-        newItem.className = 'optionino-repeater-item';
-        newItem.innerHTML = '<div>New item</div>';
+        return;
       }
       repeaterContainer.appendChild(newItem);
       updateAll();
@@ -219,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
   const fileFrames = {};
-  document.querySelectorAll('.upload-image-button').forEach(function(button) {
+  OPTNNO.querySelectorAll('.upload-image-button').forEach(function(button) {
     button.addEventListener('click', function(event) {
       event.preventDefault();
       const identifier = button.getAttribute('data-image-field');
@@ -233,10 +237,13 @@ document.addEventListener("DOMContentLoaded", function() {
       fileFrames[identifier].on('select', function() {
         const attachment = fileFrames[identifier].state().get('selection').first().toJSON();
         const imageUrlInput = document.getElementById(identifier);
-        if (imageUrlInput) imageUrlInput.value = attachment.url;
+        if (imageUrlInput) {
+          imageUrlInput.value = attachment.url;
+          imageUrlInput.dispatchEvent(new Event('input', { bubbles: true }));
+          imageUrlInput.dispatchEvent(new Event('change', { bubbles: true }));
+        }
         const previewImage = document.getElementById(identifier + '-preview');
         if (previewImage) previewImage.src = attachment.url;
-        if (typeof wpMediaPostId !== 'undefined') wp.media.model.settings.post.id = wpMediaPostId;
       });
       fileFrames[identifier].open();
     });
@@ -244,8 +251,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
   if (window.jQuery) {
     jQuery(function($){
-      const colorFields = $('.optionino-color-selector');
-      if (colorFields.length > 0) colorFields.wpColorPicker();
+      const colorFields = $(OPTNNO).find('.optionino-color-selector');
+      if (colorFields.length > 0 && typeof colorFields.wpColorPicker === 'function') colorFields.wpColorPicker();
     });
   }
 });

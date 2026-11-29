@@ -1,0 +1,1212 @@
+/* Dashboard presets exclude Admino settings; its own assets define the UI. */
+/*
+ * Admino Minimal
+ * A restrained editorial dashboard skin with precise spacing, quiet depth,
+ * strong typography and a separate light/dark color layer.
+ */
+
+body.admino-preset-minimal:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    --admino-min-bg: #f4f6f8;
+    --admino-min-sidebar: #ffffff;
+    --admino-min-toolbar: rgba(255, 255, 255, .96);
+    --admino-min-surface: #ffffff;
+    --admino-min-surface-raised: #ffffff;
+    --admino-min-surface-soft: #f8fafc;
+    --admino-min-surface-hover: #eef2f6;
+    --admino-min-border: #dfe5ec;
+    --admino-min-border-strong: #c8d1dc;
+    --admino-min-text: #172033;
+    --admino-min-text-secondary: #465268;
+    --admino-min-text-muted: #6f7c90;
+    --admino-min-accent: var(--var-admino-lite-color-main, #6f46bb);
+    --admino-min-accent-solid: color-mix(in srgb, var(--var-admino-lite-color-main, #6f46bb) 72%, #172033);
+    --admino-min-accent-soft: color-mix(in srgb, var(--admino-min-accent) 9%, transparent);
+    --admino-min-accent-medium: color-mix(in srgb, var(--admino-min-accent) 18%, transparent);
+    --admino-min-success: #16875d;
+    --admino-min-warning: #a15c08;
+    --admino-min-danger: #c9363e;
+    --admino-min-info: #2767a8;
+    --admino-min-radius: 11px;
+    --admino-min-radius-sm: 8px;
+    --admino-min-shadow: 0 1px 2px rgba(23, 32, 51, .035), 0 8px 24px rgba(23, 32, 51, .045);
+    --admino-min-focus: 0 0 0 3px color-mix(in srgb, var(--admino-min-accent) 20%, transparent);
+    background: var(--admino-min-bg) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal.admino-color-dark:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+html.admino-theme-dark body.admino-preset-minimal:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    --admino-min-bg: #10141a;
+    --admino-min-sidebar: #151a22;
+    --admino-min-toolbar: rgba(21, 26, 34, .96);
+    --admino-min-surface: #171d26;
+    --admino-min-surface-raised: #1c232e;
+    --admino-min-surface-soft: #141a22;
+    --admino-min-surface-hover: #252e3a;
+    --admino-min-border: #2b3542;
+    --admino-min-border-strong: #3d4959;
+    --admino-min-text: #f1f5f9;
+    --admino-min-text-secondary: #c9d2df;
+    --admino-min-text-muted: #94a2b5;
+    --admino-min-accent: color-mix(in srgb, var(--var-admino-lite-color-main, #6f46bb) 62%, #ffffff);
+    --admino-min-accent-solid: color-mix(in srgb, var(--var-admino-lite-color-main, #6f46bb) 72%, #111827);
+    --admino-min-accent-soft: color-mix(in srgb, var(--admino-min-accent) 12%, transparent);
+    --admino-min-accent-medium: color-mix(in srgb, var(--admino-min-accent) 22%, transparent);
+    --admino-min-success: #6ee7b7;
+    --admino-min-warning: #fbbf24;
+    --admino-min-danger: #fca5a5;
+    --admino-min-info: #93c5fd;
+    --admino-min-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 10px 28px rgba(0, 0, 0, .18);
+}
+
+body.admino-preset-minimal:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal button:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal input:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal select:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal textarea:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    font-family: var(--admino-lite-font-family-name), sans-serif;
+}
+
+body.admino-preset-minimal .dashicons:where(:not(.wp-menu-image)):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .dashicons-before:where(:not(.wp-menu-image)):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before {
+    font-family: dashicons !important;
+}
+
+body.admino-preset-minimal a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-accent);
+    text-decoration: none;
+}
+
+body.admino-preset-minimal a:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal a:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: color-mix(in srgb, var(--admino-min-accent) 78%, var(--admino-min-text));
+}
+
+body.admino-preset-minimal :is(a, button, input, select, textarea, [tabindex]):focus-visible:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    outline: 2px solid var(--admino-min-accent) !important;
+    outline-offset: 2px !important;
+    box-shadow: var(--admino-min-focus) !important;
+}
+
+body.admino-preset-minimal #wpcontent:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpfooter:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpbody:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpbody-content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-bg) !important;
+}
+
+body.admino-preset-minimal #wpbody-content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-secondary);
+}
+
+body.admino-preset-minimal #wpbody-content :is(h1, h2, h3, h4, h5, h6):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wrap > h1:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wrap .wp-heading-inline:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+    letter-spacing: -.015em;
+}
+
+body.admino-preset-minimal .description:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .form-table td p:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .help:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .howto:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal p.help:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal p.description:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-muted) !important;
+}
+
+/* Top toolbar: flat, bright and deliberately separate from the sidebar. */
+body.admino-preset-minimal #wpadminbar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    height: 36px !important;
+    background: var(--admino-min-toolbar) !important;
+    border-bottom: 1px solid var(--admino-min-border) !important;
+    box-shadow: none !important;
+    color: var(--admino-min-text-secondary) !important;
+    backdrop-filter: blur(12px);
+}
+
+body.admino-preset-minimal #wpadminbar .quicklinks > ul > li > .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar .ab-empty-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar a.ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar > #wp-toolbar span.ab-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar > #wp-toolbar span.noticon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    height: 36px !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal #wpadminbar .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar #wp-admin-bar-comments .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar #wp-admin-bar-new-content .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before {
+    color: var(--admino-min-text-muted) !important;
+}
+
+body.admino-preset-minimal #wpadminbar :is(.ab-label, .display-name, .username, .ab-sub-wrapper .ab-item, .ab-sub-wrapper .ab-empty-item):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal #wpadminbar .ab-top-menu > li.hover > .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal #wpadminbar .ab-top-menu > li:is(:hover, .hover) > .ab-item .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar .ab-top-menu > li:is(:hover, .hover) > .ab-item .ab-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar .ab-top-menu > li > .ab-item:focus .ab-icon:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #wpadminbar .ab-top-menu > li > .ab-item:focus .ab-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal #wpadminbar .menupop .ab-sub-wrapper:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar .shortlink-input:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-raised) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: var(--admino-min-radius-sm) !important;
+    box-shadow: var(--admino-min-shadow) !important;
+    overflow: hidden;
+}
+
+body.admino-preset-minimal #wpadminbar .quicklinks .menupop ul li a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar .quicklinks .menupop.hover ul li a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 34px !important;
+    height: auto !important;
+    padding-block: 6px !important;
+    border-radius: 7px !important;
+    color: var(--admino-min-text-secondary) !important;
+    line-height: 1.55 !important;
+}
+
+body.admino-preset-minimal #wpadminbar .quicklinks .menupop ul li:is(:hover, .hover) > .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #wpadminbar .quicklinks .menupop ul li > .ab-item:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal #wpadminbar #wp-admin-bar-user-info .avatar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border: 2px solid var(--admino-min-border-strong) !important;
+    border-radius: 10px !important;
+}
+
+body.admino-preset-minimal #wpadminbar #wp-admin-bar-user-info :is(.display-name, .username):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-secondary) !important;
+}
+
+/* Sidebar navigation. */
+body.admino-preset-minimal #adminmenuback:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenuwrap:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    width: 160px !important;
+    background: var(--admino-min-sidebar) !important;
+    border-inline-start: 1px solid var(--admino-min-border) !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+body.admino-preset-minimal #adminmenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    width: 144px !important;
+    margin: 12px 8px !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body.admino-preset-minimal #adminmenu li.menu-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 42px;
+    margin: 3px 0 !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+}
+
+body.admino-preset-minimal #adminmenu li.menu-top:is(:hover, .opensub, .wp-has-current-submenu):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: transparent !important;
+}
+
+body.admino-preset-minimal #adminmenu li.menu-top > a.menu-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    display: flex !important;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 7px !important;
+    border: 1px solid transparent;
+    border-radius: 9px !important;
+    color: var(--admino-min-text-secondary) !important;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+body.admino-preset-minimal #adminmenu div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    display: grid !important;
+    place-items: center;
+    flex: 0 0 31px;
+    width: 31px !important;
+    height: 31px !important;
+    margin-inline-end: 4px;
+    border-radius: 8px;
+    background-color: var(--admino-min-surface-soft);
+}
+
+body.admino-preset-minimal #adminmenu div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before {
+    width: 20px !important;
+    height: 20px !important;
+    padding: 0 !important;
+    color: var(--admino-min-text-muted) !important;
+    font-size: 18px !important;
+    line-height: 20px !important;
+}
+
+body.admino-preset-minimal #adminmenu .wp-menu-image img:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    width: 18px !important;
+    height: 18px !important;
+    padding: 0 !important;
+    object-fit: contain;
+    opacity: .72;
+}
+
+/* WordPress uses the .svg class for menu icons stored as CSS backgrounds. */
+body.admino-preset-minimal #adminmenu .wp-menu-image.svg:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 20px 20px !important;
+    background-color: var(--admino-min-accent-solid) !important;
+}
+
+body.admino-preset-minimal #adminmenu .wp-menu-image.svg:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before {
+    display: none !important;
+}
+
+/* Plugin SVGs are frequently white. Cover both WordPress background SVGs and
+ * SVG files rendered through <img>, without depending on a plugin slug. */
+body.admino-preset-minimal #adminmenu .wp-menu-image:has(> img[src*=".svg" i]):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-color: var(--admino-min-accent-solid) !important;
+}
+
+body.admino-preset-minimal #adminmenu .wp-menu-image > img[src*=".svg" i]:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    opacity: 1 !important;
+}
+
+body.admino-preset-minimal #adminmenu div.wp-menu-name:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 !important;
+    color: inherit !important;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+body.admino-preset-minimal #adminmenu li.wp-has-submenu > a.menu-top .wp-menu-name:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after {
+    content: "";
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-inline-start: auto;
+    background: currentColor;
+    opacity: .58;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+    transition: transform .16s ease, opacity .16s ease;
+}
+
+body.admino-preset-minimal #adminmenu li.wp-has-current-submenu > a.menu-top .wp-menu-name:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after {
+    transform: rotate(-90deg);
+    opacity: .9;
+}
+
+body.admino-preset-minimal #adminmenu li.menu-top:hover > a.menu-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu li.opensub > a.menu-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu li > a.menu-top:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal #adminmenu li.menu-top:hover div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu li.opensub div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-color: var(--admino-min-surface-raised) !important;
+}
+
+body.admino-preset-minimal #adminmenu li.current > a.menu-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    position: relative;
+    background: var(--admino-min-accent-soft) !important;
+    border-color: var(--admino-min-accent-medium) !important;
+    color: var(--admino-min-text) !important;
+    box-shadow: inset -3px 0 0 var(--admino-min-accent) !important;
+}
+
+body.admino-preset-minimal #adminmenu li.current div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu li.wp-has-current-submenu div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-color: var(--admino-min-accent-medium) !important;
+}
+
+body.admino-preset-minimal #adminmenu li:is(:hover, .current, .wp-has-current-submenu) .wp-menu-image.svg:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu li:is(:hover, .current, .wp-has-current-submenu) .wp-menu-image:has(> img[src*=".svg" i]):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-color: var(--admino-min-accent-solid) !important;
+}
+
+body.admino-preset-minimal #adminmenu li.current div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+body.admino-preset-minimal #adminmenu li.wp-has-current-submenu div.wp-menu-image:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before {
+    color: var(--admino-min-accent) !important;
+}
+
+body.admino-preset-minimal #adminmenu li.wp-menu-separator:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    height: 1px !important;
+    margin: 9px 10px !important;
+    background: var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal #adminmenu .wp-submenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    width: 144px !important;
+    margin: 4px 0 7px !important;
+    padding: 5px !important;
+    background: var(--admino-min-surface-soft) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal #adminmenu .wp-submenu a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    padding: 7px 9px !important;
+    border-radius: 6px;
+    color: var(--admino-min-text-muted) !important;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+body.admino-preset-minimal #adminmenu .wp-submenu a:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu .wp-submenu a:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu .wp-submenu li.current a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal #adminmenu .wp-menu-arrow:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #adminmenu .wp-menu-arrow div:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal ul#adminmenu a.wp-has-current-submenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after,
+body.admino-preset-minimal ul#adminmenu > li.current > a.current:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after,
+body.admino-preset-minimal #adminmenu li.wp-has-submenu.wp-not-current-submenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after {
+    display: none !important;
+}
+
+/* Core controls. */
+body.admino-preset-minimal .wp-core-ui .button:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-core-ui .button-secondary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wrap .page-title-action:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 34px;
+    padding: 4px 13px;
+    border: 1px solid var(--admino-min-border-strong) !important;
+    border-radius: 8px !important;
+    background: var(--admino-min-surface-raised) !important;
+    color: var(--admino-min-text-secondary) !important;
+    box-shadow: none !important;
+    font-weight: 650;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+
+body.admino-preset-minimal .wp-core-ui .button:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-core-ui .button-secondary:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wrap .page-title-action:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    border-color: var(--admino-min-accent) !important;
+    color: var(--admino-min-accent) !important;
+}
+
+body.admino-preset-minimal .wp-core-ui .button-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-core-ui .button-primary:focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal :is(#publish, #elementor-switch-mode-button, #elementor-editor-button):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal :is(.elementor-button, .editor-post-publish-button, .editor-post-publish-panel__toggle):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .theme-browser .theme .theme-actions .button-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-accent-solid) !important;
+    border-color: var(--admino-min-accent-solid) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal :is(#publish, #elementor-switch-mode-button, #elementor-editor-button, .elementor-button, .editor-post-publish-button):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 38px !important;
+    padding-inline: 16px !important;
+}
+
+body.admino-preset-minimal .wp-core-ui .button-primary:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal :is(#publish, #elementor-switch-mode-button, #elementor-editor-button, .elementor-button, .editor-post-publish-button):hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: color-mix(in srgb, var(--admino-min-accent-solid) 86%, #000000) !important;
+    border-color: color-mix(in srgb, var(--admino-min-accent-solid) 86%, #000000) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+body.admino-preset-minimal :is(#save-post, #post-preview, .preview, .theme-browser .theme .theme-actions .button:not(.button-primary)):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-raised) !important;
+    border-color: var(--admino-min-border-strong) !important;
+    border-radius: 8px !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal :is(#save-post, #post-preview, .preview):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 38px !important;
+    padding-inline: 14px !important;
+}
+
+body.admino-preset-minimal .theme-browser .theme .theme-actions .button:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 34px !important;
+    padding-inline: 13px !important;
+    border-radius: 8px !important;
+}
+
+body.admino-preset-minimal .wp-core-ui .button-link-delete:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-danger) !important;
+}
+
+body.admino-preset-minimal :is(input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], input[type="date"], input[type="time"], select, textarea):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-core-ui select:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    min-height: 38px;
+    border: 1px solid var(--admino-min-border-strong) !important;
+    border-radius: 8px !important;
+    background-color: var(--admino-min-surface-raised) !important;
+    color: var(--admino-min-text) !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal :is(input, select, textarea):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::placeholder {
+    color: var(--admino-min-text-muted) !important;
+    opacity: .82;
+}
+
+body.admino-preset-minimal :is(input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], select, textarea):focus:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border-color: var(--admino-min-accent) !important;
+    box-shadow: var(--admino-min-focus) !important;
+}
+
+body.admino-preset-minimal input[type="checkbox"]:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal input[type="radio"]:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border-color: var(--admino-min-border-strong) !important;
+    background: var(--admino-min-surface-raised) !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal input[type="checkbox"]:checked:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal input[type="radio"]:checked:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border-color: var(--admino-min-accent) !important;
+    background: var(--admino-min-accent) !important;
+}
+
+/* Cards, tables and content modules. */
+body.admino-preset-minimal .postbox:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .welcome-panel:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .stuffbox:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widgets-holder-wrap:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widget-inside:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widget-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .menu-edit:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .accordion-container:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: var(--admino-min-radius) !important;
+    box-shadow: var(--admino-min-shadow) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .postbox .postbox-header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .postbox-header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .handlediv:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .hndle:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: transparent !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal .postbox .inside:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .widefat:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-list-table:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal table.fixed:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    overflow: hidden;
+    background: var(--admino-min-surface) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: var(--admino-min-radius) !important;
+    box-shadow: var(--admino-min-shadow) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .widefat thead th:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widefat tfoot th:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widefat thead td:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widefat tfoot td:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-soft) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .widefat tbody tr:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widefat tbody td:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .widefat tbody th:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-list-table tbody td.column-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .plugins tbody td.plugin-title.column-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .widefat.striped > tbody > :nth-child(odd):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .alternate:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-soft) !important;
+}
+
+body.admino-preset-minimal .widefat tbody tr:hover > :is(td, th):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+}
+
+body.admino-preset-minimal .row-title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .plugin-title strong:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .column-title strong:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal .subsubsub:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 9px 0 !important;
+    padding: 4px !important;
+    background: var(--admino-min-surface) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal .subsubsub a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    color: var(--admino-min-text-muted) !important;
+}
+
+body.admino-preset-minimal .subsubsub a.current:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .subsubsub a:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-accent-soft) !important;
+    color: var(--admino-min-accent) !important;
+}
+
+body.admino-preset-minimal .tablenav:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .search-box:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-toolbar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .pagination-links .button:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .tablenav-pages-navspan:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border-color: var(--admino-min-border) !important;
+    background: var(--admino-min-surface-raised) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+/* Notices use a quiet tinted strip instead of heavy colored boxes. */
+body.admino-preset-minimal .notice:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal div.updated:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal div.error:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-raised) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-inline-start-width: 4px !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .notice-success:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal div.updated:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { border-inline-start-color: var(--admino-min-success) !important; }
+body.admino-preset-minimal .notice-warning:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { border-inline-start-color: var(--admino-min-warning) !important; }
+body.admino-preset-minimal .notice-error:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal div.error:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { border-inline-start-color: var(--admino-min-danger) !important; }
+body.admino-preset-minimal .notice-info:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { border-inline-start-color: var(--admino-min-info) !important; }
+
+body.admino-preset-minimal .notice p:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .notice h2:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .notice h3:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal div.updated p:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal div.error p:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: inherit !important;
+}
+
+/* Tabs, navigation and editors. */
+body.admino-preset-minimal .nav-tab-wrapper:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wrap h2.nav-tab-wrapper:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal h1.nav-tab-wrapper:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border-bottom-color: var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal .nav-tab:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    margin-bottom: -1px;
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--admino-min-text-muted) !important;
+}
+
+body.admino-preset-minimal .nav-tab:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .nav-tab-active:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .nav-tab-active:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border-bottom-color: var(--admino-min-accent) !important;
+    background: transparent !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal .wp-editor-container:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .html-active .switch-html:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .tmce-active .switch-tmce:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-switch-editor:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .components-panel:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .components-panel__body:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .components-popover__content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .components-dropdown__content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .interface-interface-skeleton__header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .interface-interface-skeleton__sidebar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .edit-post-sidebar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .edit-post-header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+/* Media, themes and plugin discovery. */
+body.admino-preset-minimal .media-frame:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-frame-content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-frame-router:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-frame-toolbar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-sidebar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-modal-content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .attachments-browser .media-toolbar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .uploader-inline:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .attachment-preview:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-progress-bar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-uploader-status:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .uploader-inline-content:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-soft) !important;
+    border-color: var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal .theme-browser .theme:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .plugin-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .plugin-install-php .wp-filter:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .upload-plugin .wp-upload-form:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .upload-theme .wp-upload-form:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    overflow: hidden;
+    background: var(--admino-min-surface) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: var(--admino-min-radius) !important;
+    box-shadow: var(--admino-min-shadow) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .theme-browser .theme .theme-name:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .theme-browser .theme .theme-actions:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .plugin-card-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .plugin-card-bottom:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .theme-browser .theme.add-new-theme a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after {
+    background: var(--admino-min-surface-soft) !important;
+    color: var(--admino-min-text-muted) !important;
+}
+
+/* WooCommerce core admin surfaces. */
+body.admino-preset-minimal.woocommerce-page #wpbody:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout__main:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-admin-page:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-homescreen:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-bg) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .woocommerce-layout__header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout__activity-panel:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-summary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-list:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-table:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-report-table:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-filters:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-settings-group:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-profile-wizard__container:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-inbox-message:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-store-alerts__message:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal .woocommerce-experimental-list__item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-list__item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-surface:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-card__body:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-card__header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-card__footer:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .woocommerce-experimental-list__item:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-list__item:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-list__item.is-active:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+}
+
+body.admino-preset-minimal .woocommerce-experimental-list__item-title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-list__item-title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-card__header-title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal .woocommerce-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-summary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-inbox-message:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: var(--admino-min-radius) !important;
+}
+
+body.admino-preset-minimal .woocommerce-layout__header-heading:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-card__header-title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-task-card__title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-summary__item-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-text:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal .woocommerce-layout .components-button:not(.is-primary):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .woocommerce-layout .components-dropdown-menu__toggle:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-raised) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .woocommerce-layout .components-button.is-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-accent) !important;
+    border-color: var(--admino-min-accent) !important;
+    color: #ffffff !important;
+}
+
+/* Admino's own Optionino settings. */
+body.admino-preset-minimal .optionino-section:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border: 1px solid var(--admino-min-border) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--admino-min-shadow) !important;
+    color: var(--admino-min-text-secondary) !important;
+    align-items: flex-start;
+    gap: clamp(18px, 2vw, 30px);
+    padding: clamp(22px, 3vw, 38px) !important;
+}
+
+body.admino-preset-minimal .optionino-section:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+}
+
+body.admino-preset-minimal .optionino-section .tablinks:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    position: relative;
+    min-height: 92px;
+    padding: 16px 18px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    color: var(--admino-min-text-secondary) !important;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+body.admino-preset-minimal .optionino-section .tablinks:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    border-color: var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal .optionino-section .tablinks.active:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-accent-soft) !important;
+    border-color: var(--admino-min-accent-medium) !important;
+    color: var(--admino-min-text) !important;
+    box-shadow: inset -3px 0 0 var(--admino-min-accent) !important;
+}
+
+body.admino-preset-minimal .optionino-section .tablinks svg:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-muted) !important;
+    stroke: currentColor !important;
+}
+
+body.admino-preset-minimal .optionino-section .tablinks:hover svg:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .optionino-section .tablinks.active svg:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-accent) !important;
+}
+
+body.admino-preset-minimal .optionino-title-tab-options:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .optionino-form-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+    line-height: 1.6 !important;
+}
+
+body.admino-preset-minimal .optionino-desc-tab-options:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .optionino-box-option > p:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .optionino-box-option .description:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-muted) !important;
+    line-height: 1.75 !important;
+}
+
+body.admino-preset-minimal .optionino-box-option:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    row-gap: 8px !important;
+    padding: 17px 0 !important;
+    border-bottom: 1px solid var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal .optionino-tab-content-outer:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { gap: 18px !important; min-width: 0; }
+body.admino-preset-minimal .optionino-section .tabcontent:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { padding: 10px 20px 22px !important; }
+
+body.admino-preset-minimal .optionino-section img[src*="/admino-type.png"]:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    filter: none;
+}
+
+body.admino-preset-minimal.admino-color-dark .optionino-section img[src*="/admino-type.png"]:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+html.admino-theme-dark body.admino-preset-minimal .optionino-section img[src*="/admino-type.png"]:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    filter: invert(1) hue-rotate(180deg) brightness(1.12) saturate(.86);
+}
+
+/* Admino custom settings modules. */
+body.admino-preset-minimal #custom_welcome_tab #container-admino_custom_welcome_box-0:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-preview-wrap:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-section:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-custom-css-editor:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-custom-css-editor__heading:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)){
+    background: var(--admino-min-surface-raised) !important;
+    border-color: var(--admino-min-border) !important;
+    box-shadow: none !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-preview-stage:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-color: var(--admino-min-surface-soft) !important;
+    border-color: var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-preview-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-settings-heading:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-custom-css-editor .optionino-form-label:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-preview-label small:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-preview-help:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #custom_welcome_tab .admino-welcome-settings-heading span:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-custom-css-editor__eyebrow:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-custom-css-editor__heading p:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)){
+    color: var(--admino-min-text-muted) !important;
+}
+
+body.admino-preset-minimal .admino-menu-editor:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    --admino-me-text: var(--admino-min-text);
+    --admino-me-muted: var(--admino-min-text-muted);
+    --admino-me-border: var(--admino-min-border);
+    --admino-me-surface: var(--admino-min-surface-raised);
+    --admino-me-soft: var(--admino-min-surface-soft);
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .admino-me-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-folder:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-subgroup:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-sub-list:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-drag:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-image-preview:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-soft) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal .admino-me-item:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-me-folder:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    border-color: var(--admino-min-border-strong) !important;
+}
+
+body.admino-preset-minimal .admino-me-enable:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-accent-soft) !important;
+    border-color: var(--admino-min-accent-medium) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal .admino-me-toolbar .button-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm .button-primary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .submit-optionino:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-accent-solid) !important;
+    border-color: var(--admino-min-accent-solid) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal .admino-me-toolbar .button-primary:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm .button-primary:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .submit-optionino:hover:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: color-mix(in srgb, var(--admino-min-accent-solid) 86%, #000000) !important;
+    border-color: color-mix(in srgb, var(--admino-min-accent-solid) 86%, #000000) !important;
+    color: #ffffff !important;
+}
+
+body.admino-preset-minimal .admino-rm:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    --rm-accent: var(--admino-min-accent);
+    --rm-bg: var(--admino-min-bg);
+    --rm-surface: var(--admino-min-surface);
+    --rm-surface-2: var(--admino-min-surface-soft);
+    --rm-text: var(--admino-min-text);
+    --rm-muted: var(--admino-min-text-muted);
+    --rm-soft: var(--admino-min-text-muted);
+    --rm-border: var(--admino-min-border);
+    --rm-shadow: none;
+}
+
+body.admino-preset-minimal .admino-rm-hero:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm-sidebar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm-main:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm-summary:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm-info-card:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm-resource:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .admino-rm-plugin:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    box-shadow: none !important;
+}
+
+body.admino-preset-minimal .admino-rm-tabs:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    scrollbar-width: none;
+}
+
+body.admino-preset-minimal .admino-rm-tabs button:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    flex: 1 1 auto;
+}
+
+body.admino-preset-minimal .admino-custom-css-editor__surface:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: #111827 !important;
+}
+
+/* Dark minimal needs an explicit layer for legacy WordPress screens because
+ * the classic editor and WooCommerce still ship several hard-coded whites. */
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) :is(
+    #major-publishing-actions,
+    #minor-publishing,
+    #misc-publishing-actions,
+    #wp-content-editor-tools,
+    .wp-editor-container,
+    .quicktags-toolbar,
+    #post-status-info,
+    .mce-container,
+    .mce-panel,
+    .mce-toolbar-grp,
+    .mce-statusbar,
+    .mce-menubar,
+    .mce-edit-area,
+    .categorydiv div.tabs-panel,
+    .customlinkdiv div.tabs-panel,
+    .posttypediv div.tabs-panel,
+    .taxonomydiv div.tabs-panel,
+    .wp-tab-panel,
+    ul.category-tabs li.tabs,
+    ul.add-menu-item-tabs li.tabs,
+    .wp-tab-active,
+    #newmeta,
+    #newmeta thead,
+    #newmeta tbody,
+    #newmeta tr,
+    #newmeta th,
+    #newmeta td,
+    #woocommerce-product-data .panel-wrap,
+    #woocommerce-product-data ul.wc-tabs,
+    #woocommerce-product-data .woocommerce_options_panel,
+    #woocommerce-product-data .options_group,
+    .wc-metaboxes-wrapper,
+    .wc-metabox,
+    .woocommerce_variable_attributes
+):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) #woocommerce-product-data ul.wc-tabs li a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: transparent !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) #woocommerce-product-data ul.wc-tabs li:is(.active, :hover) a:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    color: var(--admino-min-text) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) :is(
+    .html-active .switch-html,
+    .tmce-active .switch-tmce,
+    .wp-switch-editor,
+    .mce-btn,
+    .mce-btn button,
+    .mce-listbox,
+    .mce-listbox button
+):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-soft) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) :is(
+    .mce-ico,
+    .mce-btn i,
+    .mce-btn button,
+    .mce-listbox button,
+    .mce-caret,
+    #post-status-info,
+    #post-status-info td
+):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    color: var(--admino-min-text-secondary) !important;
+    text-shadow: none !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) :is(
+    .mce-btn:hover,
+    .mce-btn:focus,
+    .mce-btn.mce-active,
+    .mce-btn.mce-active:hover
+):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    border-color: var(--admino-min-accent) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) :is(
+    #poststuff .postbox > .inside,
+    #poststuff .misc-pub-section,
+    #poststuff .misc-pub-section-last,
+    #postimagediv .inside,
+    #tagsdiv-post_tag .inside,
+    #categorydiv .inside
+):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background-color: transparent !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) :is(
+    #screen-options-wrap,
+    #contextual-help-wrap,
+    .contextual-help-tabs .active,
+    .contextual-help-tabs-wrap
+):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+:is(body.admino-preset-minimal.admino-color-dark, html.admino-theme-dark body.admino-preset-minimal) #screen-meta-links :is(#show-settings-link, #contextual-help-link):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-raised) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+/* Dialogs and utility surfaces. */
+body.admino-preset-minimal .media-modal:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .components-modal__frame:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .wp-dialog:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .ui-dialog:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .thickbox-loading:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #TB_window:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-raised) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text-secondary) !important;
+}
+
+body.admino-preset-minimal .components-modal__header:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .media-modal-close:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal .ui-dialog-titlebar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal #TB_title:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-soft) !important;
+    border-color: var(--admino-min-border) !important;
+    color: var(--admino-min-text) !important;
+}
+
+body.admino-preset-minimal code:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+body.admino-preset-minimal kbd:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    background: var(--admino-min-surface-hover) !important;
+    color: var(--admino-min-text-secondary) !important;
+    border-color: var(--admino-min-border) !important;
+}
+
+body.admino-preset-minimal #footer-thankyou:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+    display: none !important;
+}
+
+@media (max-width: 960px) {
+    body.admino-preset-minimal.auto-fold #adminmenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+    body.admino-preset-minimal.auto-fold #adminmenu li.menu-top:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+    body.admino-preset-minimal.auto-fold #adminmenuback:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+    body.admino-preset-minimal.auto-fold #adminmenuwrap:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+        width: 36px !important;
+    }
+
+    body.admino-preset-minimal.auto-fold #adminmenu:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+        margin-inline: 0 !important;
+    }
+
+    body.admino-preset-minimal.auto-fold #adminmenu li.wp-has-submenu > a.menu-top .wp-menu-name:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after {
+        display: none;
+    }
+}
+
+@media (max-width: 782px) {
+    body.admino-preset-minimal #wpadminbar:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+    body.admino-preset-minimal #wpadminbar .quicklinks > ul > li > .ab-item:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+        height: 46px !important;
+    }
+
+    body.admino-preset-minimal #adminmenuwrap:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+    body.admino-preset-minimal #adminmenuback:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) {
+        border-inline-start: 0 !important;
+    }
+
+    body.admino-preset-minimal .optionino-section:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { flex-direction: column !important; gap: 14px; padding: 16px !important; }
+    body.admino-preset-minimal .optionino-section :is(.tab, .optionino-tab-content-outer):where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { width: 100% !important; max-width: none !important; flex: 1 1 100%; }
+    body.admino-preset-minimal .optionino-section .tablinks:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { min-height: 72px; padding: 13px 14px !important; }
+    body.admino-preset-minimal .optionino-section .tabcontent:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)) { padding: 8px 10px 16px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.admino-preset-minimal *:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *)),
+    body.admino-preset-minimal *:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::before,
+    body.admino-preset-minimal *:where(:not(.toplevel_page_admnl_option_settings #optionino, .toplevel_page_admnl_option_settings #optionino *))::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

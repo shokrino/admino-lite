@@ -1,0 +1,564 @@
+:root {
+    --admino-login-accent: #8b70cd;
+    --admino-login-accent-dark: #6d57a0;
+    --admino-login-accent-light: #c5b8e6;
+    --admino-login-background: #f3f1f8;
+    --admino-login-image: none;
+    --admino-login-accent-rgb: 139, 112, 205;
+    --admino-login-accent-cool: #56a3df;
+    --admino-login-accent-warm: #b55fa8;
+}
+
+body.login.admino-login-page-plugin {
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    place-items: center;
+    background-color: var(--admino-login-background);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #202433;
+}
+
+body.login.admino-login-has-image {
+    background-image: var(--admino-login-image);
+}
+
+body.login.admino-login-page-plugin::before,
+body.login.admino-login-page-plugin::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body.login.admino-login-page-plugin #login {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 32px));
+    margin: 32px auto;
+    padding: 34px 32px 28px;
+    border-radius: 24px;
+}
+
+body.login.admino-login-page-plugin #login h1 {
+    margin: 0 0 24px;
+}
+
+body.login.admino-login-page-plugin #login h1 a {
+    height: 72px;
+    margin: 0 auto;
+    outline: 0;
+    box-shadow: none;
+}
+
+body.login.admino-login-page-plugin form {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+
+body.login.admino-login-page-plugin form .input,
+body.login.admino-login-page-plugin input[type="text"],
+body.login.admino-login-page-plugin input[type="password"],
+body.login.admino-login-page-plugin input[type="email"],
+body.login.admino-login-page-plugin select {
+    box-sizing: border-box;
+    min-height: 48px;
+    margin-top: 7px;
+    padding: 8px 13px;
+    border: 1px solid rgba(38, 43, 58, .13);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .92);
+    color: #202433;
+    box-shadow: 0 1px 2px rgba(20, 24, 37, .04);
+    font-size: 16px;
+    line-height: 1.5;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+body.login.admino-login-page-plugin form .input:focus,
+body.login.admino-login-page-plugin input[type="text"]:focus,
+body.login.admino-login-page-plugin input[type="password"]:focus,
+body.login.admino-login-page-plugin input[type="email"]:focus,
+body.login.admino-login-page-plugin select:focus {
+    border-color: var(--admino-login-accent);
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px rgba(var(--admino-login-accent-rgb), .18);
+}
+
+body.login.admino-login-page-plugin .button.wp-hide-pw {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    min-width: 44px;
+    min-height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    color: var(--admino-login-accent-dark);
+    box-shadow: none;
+    inset-inline-end: 0 !important;
+    top: 7px;
+    place-items: center;
+}
+
+body.login.admino-login-page-plugin .button.wp-hide-pw>.dashicons {
+    display: grid;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    line-height: normal !important;
+    place-items: center;
+}
+
+body.login.admino-login-page-plugin .forgetmenot {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 4px 0 10px;
+}
+
+body.login.admino-login-page-plugin p.submit {
+    display: flex;
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 0;
+}
+
+body.login.admino-login-page-plugin input[type="checkbox"] {
+    position: relative;
+    border-color: rgba(38, 43, 58, .24);
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+body.login.admino-login-page-plugin input[type="checkbox"]:checked {
+    border-color: var(--admino-login-accent);
+    background: var(--admino-login-accent);
+}
+
+body.login.admino-login-page-plugin input[type="checkbox"]:checked::before {
+    content: "";
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 10px;
+    margin: 0;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    background: none;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+body.login.admino-login-page-plugin .submit .button-primary,
+body.login.admino-login-page-plugin #wp-submit {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--admino-login-accent);
+    border-radius: 11px;
+    background: var(--admino-login-accent);
+    color: #fff;
+    font-weight: 700;
+    float: none;
+    text-shadow: none;
+    box-shadow: 0 8px 20px rgba(76, 53, 132, .2);
+    transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+body.login.admino-login-page-plugin .submit .button-primary:hover,
+body.login.admino-login-page-plugin .submit .button-primary:focus,
+body.login.admino-login-page-plugin #wp-submit:hover,
+body.login.admino-login-page-plugin #wp-submit:focus {
+    border-color: var(--admino-login-accent-dark);
+    background: var(--admino-login-accent-dark);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(76, 53, 132, .26), 0 0 0 3px rgba(var(--admino-login-accent-rgb), .16);
+}
+
+body.login.admino-login-page-plugin #nav,
+body.login.admino-login-page-plugin #backtoblog {
+    margin: 14px 0 0;
+    padding: 0;
+    text-align: center;
+}
+
+body.login.admino-login-page-plugin #nav a,
+body.login.admino-login-page-plugin #backtoblog a,
+body.login.admino-login-page-plugin .privacy-policy-page-link a {
+    color: inherit;
+    text-decoration: none;
+    opacity: .72;
+}
+
+body.login.admino-login-page-plugin #nav a:hover,
+body.login.admino-login-page-plugin #backtoblog a:hover,
+body.login.admino-login-page-plugin #nav a:focus,
+body.login.admino-login-page-plugin #backtoblog a:focus {
+    color: var(--admino-login-accent-dark);
+    opacity: 1;
+}
+
+body.login.admino-login-page-plugin #login_error,
+body.login.admino-login-page-plugin .message,
+body.login.admino-login-page-plugin .success {
+    margin: 0 0 18px;
+    padding: 13px 15px;
+    border: 0;
+    border-inline-start: 3px solid var(--admino-login-accent);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .94);
+    color: #303544;
+    box-shadow: 0 6px 22px rgba(26, 30, 43, .08);
+}
+
+body.login.admino-login-page-plugin .language-switcher {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 32px));
+    margin: -14px auto 28px;
+    padding: 11px 12px;
+    border: 1px solid rgba(80, 73, 102, .1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .94);
+    color: #303544;
+    box-shadow: 0 12px 34px rgba(37, 29, 56, .09);
+}
+
+body.login.admino-login-page-plugin .language-switcher form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.login.admino-login-page-plugin .language-switcher label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    gap: 7px;
+    color: #303544;
+    font-weight: 650;
+}
+
+body.login.admino-login-page-plugin .language-switcher .dashicons {
+    width: 20px;
+    height: 20px;
+    color: var(--admino-login-accent-dark);
+    font-family: dashicons !important;
+    font-size: 20px;
+    line-height: 20px;
+}
+
+body.login.admino-login-page-plugin .language-switcher select {
+    flex: 1 1 160px;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding-block: 6px;
+    font-size: 14px;
+}
+
+body.login.admino-login-page-plugin .language-switcher .button {
+    min-width: 72px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 17px;
+    border: 1px solid var(--admino-login-accent);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .78);
+    color: var(--admino-login-accent-dark);
+    font-weight: 700;
+    text-shadow: none;
+    box-shadow: 0 5px 14px rgba(37, 29, 56, .08);
+    transition: transform .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+body.login.admino-login-page-plugin .language-switcher .button:hover,
+body.login.admino-login-page-plugin .language-switcher .button:focus {
+    border-color: var(--admino-login-accent-dark);
+    background: var(--admino-login-accent);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(var(--admino-login-accent-rgb), .22), 0 0 0 3px rgba(var(--admino-login-accent-rgb), .14);
+}
+
+/* Minimal: the familiar Admino theme, refined with calmer spacing and depth. */
+body.login.admino-login-preset-minimal:not(.admino-login-has-image)::before {
+    inset: -20%;
+    background:
+        radial-gradient(circle at 18% 22%, var(--admino-login-accent-light), transparent 28%),
+        radial-gradient(circle at 82% 78%, rgba(var(--admino-login-accent-rgb), .12), transparent 24%);
+    opacity: .32;
+}
+
+body.login.admino-login-preset-minimal.admino-login-has-image::before {
+    inset: 0;
+    background: rgba(20, 24, 34, .2);
+}
+
+body.login.admino-login-preset-minimal #login {
+    border: 1px solid rgba(80, 73, 102, .1);
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 24px 65px rgba(37, 29, 56, .14);
+}
+
+/* Glass: dark cinematic backdrop with a translucent, readable native form. */
+body.login.admino-login-preset-glass:not(.admino-login-has-image) {
+    background:
+        radial-gradient(circle at 14% 18%, var(--admino-login-accent), transparent 34%),
+        radial-gradient(circle at 86% 82%, var(--admino-login-accent-dark), transparent 36%),
+        var(--admino-login-background);
+}
+
+body.login.admino-login-preset-glass::before {
+    inset: 0;
+    background: linear-gradient(135deg, rgba(8, 12, 18, .62), rgba(14, 19, 29, .38));
+}
+
+body.login.admino-login-preset-glass::after {
+    inset: auto -8vw -24vh auto;
+    width: 52vw;
+    height: 52vw;
+    border-radius: 50%;
+    background: var(--admino-login-accent);
+    filter: blur(110px);
+    opacity: .18;
+}
+
+body.login.admino-login-preset-glass #login {
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(20, 25, 34, .46);
+    color: #fff;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .1);
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
+    backdrop-filter: blur(20px) saturate(125%);
+}
+
+body.login.admino-login-preset-glass label,
+body.login.admino-login-preset-glass #nav,
+body.login.admino-login-preset-glass #backtoblog,
+body.login.admino-login-preset-glass .privacy-policy-page-link {
+    color: rgba(255, 255, 255, .9);
+}
+
+body.login.admino-login-preset-glass form .input,
+body.login.admino-login-preset-glass input[type="text"],
+body.login.admino-login-preset-glass input[type="password"],
+body.login.admino-login-preset-glass input[type="email"],
+body.login.admino-login-preset-glass select {
+    border-color: rgba(255, 255, 255, .24);
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+body.login.admino-login-preset-glass form .input:focus,
+body.login.admino-login-preset-glass input:focus,
+body.login.admino-login-preset-glass select:focus {
+    border-color: rgba(255, 255, 255, .68);
+    background: rgba(255, 255, 255, .18);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .13);
+}
+
+body.login.admino-login-preset-glass .button.wp-hide-pw,
+body.login.admino-login-preset-glass .button.wp-hide-pw:hover {
+    color: #fff;
+}
+
+body.login.admino-login-preset-glass .language-switcher {
+    border-color: rgba(255, 255, 255, .22);
+    background: rgba(20, 25, 34, .48);
+    color: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .09);
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
+    backdrop-filter: blur(20px) saturate(125%);
+}
+
+body.login.admino-login-preset-glass .language-switcher label,
+body.login.admino-login-preset-glass .language-switcher .dashicons {
+    color: rgba(255, 255, 255, .92);
+}
+
+body.login.admino-login-preset-glass .language-switcher .button {
+    border-color: rgba(255, 255, 255, .32);
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+body.login.admino-login-preset-glass .language-switcher .button:hover,
+body.login.admino-login-preset-glass .language-switcher .button:focus {
+    border-color: var(--admino-login-accent);
+    background: var(--admino-login-accent);
+    color: #fff;
+}
+
+/* Gradient: a vivid animated mesh plus a moving conic border around the form. */
+body.login.admino-login-preset-gradient {
+    background-image:
+        radial-gradient(circle at 10% 15%, var(--admino-login-accent-cool) 0, transparent 34%),
+        radial-gradient(circle at 88% 18%, var(--admino-login-accent-warm) 0, transparent 32%),
+        radial-gradient(circle at 72% 88%, var(--admino-login-accent) 0, transparent 38%),
+        linear-gradient(128deg, var(--admino-login-background), var(--admino-login-accent-dark));
+    background-size: 180% 180%, 170% 170%, 190% 190%, 240% 240%;
+    animation: admino-login-gradient 12s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+body.login.admino-login-preset-gradient.admino-login-has-image {
+    background-image: var(--admino-login-image);
+    animation: none;
+}
+
+body.login.admino-login-preset-gradient::before,
+body.login.admino-login-preset-gradient::after {
+    width: 44vw;
+    height: 44vw;
+    border-radius: 50%;
+    filter: blur(72px);
+    mix-blend-mode: screen;
+    opacity: .62;
+    animation: admino-login-orb 9s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+
+body.login.admino-login-preset-gradient::before {
+    inset: -16vw auto auto -12vw;
+    background: linear-gradient(135deg, var(--admino-login-accent-cool), var(--admino-login-accent));
+}
+
+body.login.admino-login-preset-gradient::after {
+    inset: auto -12vw -18vw auto;
+    background: linear-gradient(135deg, var(--admino-login-accent-warm), var(--admino-login-accent-light));
+    animation-delay: -4.5s;
+}
+
+body.login.admino-login-preset-gradient.admino-login-has-image::before,
+body.login.admino-login-preset-gradient.admino-login-has-image::after {
+    opacity: .68;
+}
+
+body.login.admino-login-preset-gradient #login {
+    --admino-login-border-angle: 0deg;
+    background:
+        linear-gradient(rgba(255, 255, 255, .95), rgba(255, 255, 255, .95)) padding-box,
+        conic-gradient(from var(--admino-login-border-angle),
+            var(--admino-login-accent-cool),
+            var(--admino-login-accent-light),
+            #fff,
+            var(--admino-login-accent-warm),
+            var(--admino-login-accent),
+            var(--admino-login-accent-cool)) border-box;
+    box-shadow:
+        0 30px 90px rgba(29, 18, 67, .3),
+        0 0 42px rgba(var(--admino-login-accent-rgb), .22);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+    animation: admino-login-border 5s linear infinite;
+}
+
+@property --admino-login-border-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes admino-login-gradient {
+
+    0%,
+    100% {
+        background-position: 0% 20%, 100% 0%, 70% 100%, 0% 50%;
+    }
+
+    33% {
+        background-position: 55% 0%, 70% 70%, 0% 75%, 55% 0%;
+    }
+
+    66% {
+        background-position: 100% 75%, 0% 35%, 100% 10%, 100% 50%;
+    }
+}
+
+@keyframes admino-login-orb {
+    from {
+        transform: translate3d(-2%, -3%, 0) scale(.94);
+    }
+
+    to {
+        transform: translate3d(8%, 7%, 0) scale(1.08);
+    }
+}
+
+@keyframes admino-login-border {
+    to {
+        --admino-login-border-angle: 360deg;
+    }
+}
+
+@media (max-width: 480px) {
+    body.login.admino-login-page-plugin {
+        display: block;
+        padding: 20px 0;
+    }
+
+    body.login.admino-login-page-plugin #login {
+        width: calc(100vw - 24px);
+        margin: 0 auto;
+        padding: 28px 22px 24px;
+        border-radius: 20px;
+    }
+
+    body.login.admino-login-page-plugin #login h1 a {
+        height: 62px;
+    }
+
+    body.login.admino-login-page-plugin .language-switcher {
+        width: calc(100vw - 24px);
+        margin: 14px auto 0;
+        padding: 10px;
+    }
+
+    body.login.admino-login-page-plugin .language-switcher .button {
+        flex: 1 1 72px;
+    }
+
+    body.login.admino-login-preset-gradient::before,
+    body.login.admino-login-preset-gradient::after {
+        width: 72vw;
+        height: 72vw;
+        filter: blur(64px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.login.admino-login-preset-gradient,
+    body.login.admino-login-preset-gradient::before,
+    body.login.admino-login-preset-gradient::after,
+    body.login.admino-login-preset-gradient #login {
+        animation: none !important;
+    }
+
+    body.login.admino-login-page-plugin *,
+    body.login.admino-login-page-plugin *::before,
+    body.login.admino-login-page-plugin *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

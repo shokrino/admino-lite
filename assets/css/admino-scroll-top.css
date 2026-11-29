@@ -1,0 +1,74 @@
+#admino-scroll-top {
+    --admino-scroll-top-bg: var(--admino-glass-surface-solid, var(--admino-min-surface, var(--admino-shokrino-surface, #fff)));
+    --admino-scroll-top-text: var(--admino-glass-text, var(--admino-min-text, var(--admino-shokrino-text, #172033)));
+    --admino-scroll-top-border: var(--admino-glass-border, var(--admino-min-border, var(--admino-shokrino-border, #dfe7f1)));
+    position: fixed;
+    inset-inline-end: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--admino-scroll-top-border);
+    border-radius: 12px;
+    background: var(--admino-scroll-top-bg);
+    color: var(--admino-scroll-top-text);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .12);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+}
+
+#admino-scroll-top.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+body.admino-color-dark #admino-scroll-top,
+html.admino-theme-dark #admino-scroll-top {
+    --admino-scroll-top-bg: var(--admino-glass-surface-solid, var(--admino-min-surface, var(--admino-shokrino-surface, #202631)));
+    --admino-scroll-top-text: var(--admino-glass-text, var(--admino-min-text, var(--admino-shokrino-text, #f1f5f9)));
+    --admino-scroll-top-border: var(--admino-glass-border, var(--admino-min-border, var(--admino-shokrino-border, #394354)));
+}
+
+#admino-scroll-top[hidden] {
+    display: none !important;
+}
+
+#admino-scroll-top:hover {
+    border-color: currentColor;
+}
+
+#admino-scroll-top:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: 3px;
+}
+
+#admino-scroll-top svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+}
+
+@media (max-width: 782px) {
+    #admino-scroll-top {
+        inset-inline-end: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #admino-scroll-top {
+        transition: none;
+        transform: none;
+    }
+}

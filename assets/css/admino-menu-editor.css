@@ -1,0 +1,597 @@
+.admino-menu-editor {
+    --admino-me-accent: var(--var-admino-lite-color-main, #6f46bb);
+    --admino-me-text: #172033;
+    --admino-me-muted: #667085;
+    --admino-me-border: #dfe7f1;
+    --admino-me-surface: #ffffff;
+    --admino-me-soft: #f7f9fc;
+    --admino-me-focus: rgba(111, 70, 187, .22);
+    direction: rtl;
+    max-width: 1180px;
+    margin: 24px 0;
+    color: var(--admino-me-text);
+}
+
+.admino-menu-editor *,
+.admino-menu-editor *::before,
+.admino-menu-editor *::after {
+    box-sizing: border-box;
+}
+
+.admino-me-header {
+    position: sticky;
+    top: calc(var(--wp-admin--admin-bar--height, 32px) + 8px);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 26px;
+    border: 1px solid #dbe6f3;
+    border-radius: 18px;
+    background: var(--admino-me-surface);
+    box-shadow: 0 14px 34px rgba(37, 44, 74, .07);
+}
+
+.admino-me-header-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.admino-me-header-controls {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    max-width: 100%;
+}
+
+.admino-me-header h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.45;
+}
+
+.admino-me-header p,
+.admino-me-section .description {
+    margin: 0;
+    color: var(--admino-me-muted);
+    line-height: 1.9;
+}
+
+.admino-me-enable {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1px solid #d7dff2;
+    border-radius: 999px;
+    background: #f4f2ff;
+    color: #5334a0;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.admino-me-enable input {
+    margin: 0;
+}
+
+.admino-me-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: 100%;
+}
+
+.admino-me-toolbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.admino-me-toolbar .button,
+.admino-me-section-title .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    border-radius: 8px;
+}
+
+.admino-menu-editor .admino-me-toolbar .button {
+    min-height: 40px;
+    border: 1px solid transparent !important;
+    transform: none !important;
+}
+
+.admino-menu-editor .admino-me-toolbar .button:hover,
+.admino-menu-editor .admino-me-toolbar .button:focus-visible {
+    border-color: currentColor !important;
+}
+
+.admino-me-toolbar .dashicons,
+.admino-me-section-title .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.admino-me-toolbar .button-primary {
+    box-shadow: 0 5px 12px rgba(34, 113, 177, .18);
+}
+
+.admino-me-toolbar .button.is-loading {
+    cursor: wait;
+    opacity: .72;
+}
+
+.admino-menu-editor #admino-me-save:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+    box-shadow: none;
+}
+
+.admino-me-reset-button {
+    color: #7a3030 !important;
+}
+
+.admino-me-status {
+    min-height: 24px;
+    padding: 4px 0;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.admino-me-status:empty {
+    display: none;
+}
+
+.admino-me-status.is-success {
+    color: #087a35;
+}
+
+.admino-me-status.is-error {
+    color: #b42318;
+}
+
+.admino-me-status.is-loading,
+.admino-me-status.is-notice {
+    color: #525d75;
+}
+
+.admino-me-section {
+    margin: 16px 0;
+    padding: 21px 22px;
+    border: 1px solid var(--admino-me-border);
+    border-radius: 16px;
+    background: var(--admino-me-surface);
+    box-shadow: 0 8px 24px rgba(31, 41, 55, .035);
+    transition: opacity .18s ease, filter .18s ease;
+}
+
+.admino-me-section h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.admino-me-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.admino-me-section-title>div {
+    min-width: 0;
+}
+
+.admino-me-list,
+.admino-me-folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 20px;
+}
+
+.admino-me-item,
+.admino-me-folder {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 13px 14px;
+    border: 1px solid #e1e8f2;
+    border-radius: 13px;
+    background: var(--admino-me-soft);
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease, transform .15s ease;
+}
+
+.admino-me-item:hover {
+    border-color: #b9c8dd;
+    background: #fbfcff;
+    box-shadow: 0 7px 18px rgba(37, 44, 74, .07);
+}
+
+.admino-me-item:focus-within {
+    border-color: var(--admino-me-accent);
+    box-shadow: 0 0 0 3px var(--admino-me-focus);
+}
+
+.admino-me-item.is-dragging,
+.admino-me-folder.is-dragging {
+    opacity: .5;
+    transform: scale(.99);
+}
+
+#admino-me-top-list .admino-me-item {
+    position: relative;
+}
+
+#admino-me-top-list .admino-me-item.is-drop-before::before,
+#admino-me-top-list .admino-me-item.is-drop-after::before {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset-inline: 0;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--admino-me-accent);
+    box-shadow: 0 0 0 3px var(--admino-me-focus);
+    pointer-events: none;
+}
+
+#admino-me-top-list .admino-me-item.is-drop-before::before {
+    top: -8px;
+}
+
+#admino-me-top-list .admino-me-item.is-drop-after::before {
+    bottom: -8px;
+}
+
+#admino-me-top-list .admino-me-item.is-reordered {
+    border-color: var(--admino-me-accent);
+    box-shadow: 0 0 0 3px var(--admino-me-focus);
+}
+
+.admino-me-drag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #d8e0eb;
+    border-radius: 9px;
+    background: #fff;
+    color: #7183a1;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.admino-me-drag:hover {
+    border-color: var(--admino-me-accent);
+    color: var(--admino-me-accent);
+}
+
+.admino-me-drag:active {
+    cursor: grabbing;
+}
+
+.admino-menu-editor :focus-visible {
+    outline: 3px solid var(--admino-me-accent);
+    outline-offset: 2px;
+}
+
+.admino-me-item-name {
+    min-width: 180px;
+    max-width: 250px;
+    display: flex;
+    flex: 1 1 180px;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admino-me-item-name strong {
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.admino-me-item-name code,
+.admino-me-subgroup-heading code {
+    max-width: 100%;
+    color: var(--admino-me-muted);
+    font-size: 10px;
+    direction: ltr;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.admino-me-field {
+    display: flex;
+    flex: 0 1 205px;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 185px;
+}
+
+.admino-me-field label,
+.admino-me-folder-main small {
+    color: var(--admino-me-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admino-me-title,
+.admino-me-folder-title,
+.admino-me-destination select {
+    width: 100%;
+    min-height: 36px;
+    border-radius: 7px;
+}
+
+/* Optionino assigns its own font directly to text inputs. Menu and folder
+ * titles must follow the active Admino/dashboard font instead. */
+.optionino-section .admino-menu-editor input.admino-me-title,
+.optionino-section .admino-menu-editor input.admino-me-title::placeholder,
+.optionino-section .admino-menu-editor input.admino-me-folder-title,
+.optionino-section .admino-menu-editor input.admino-me-folder-title::placeholder {
+    font-family: var(--admino-lite-font-family-name, sans-serif) !important;
+}
+
+.optionino-section .admino-menu-editor input.admino-me-folder-title:focus,
+.optionino-section .admino-menu-editor input.admino-me-folder-title:focus-visible {
+    border-color: var(--admino-me-muted) !important;
+    box-shadow: 0 0 0 1px var(--admino-me-muted) !important;
+    outline: none !important;
+}
+
+.admino-me-icon-field {
+    min-width: 235px;
+}
+
+.admino-me-image-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    flex-wrap: wrap;
+}
+
+.admino-me-image-control>.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    min-height: 40px !important;
+    margin: 0;
+}
+
+.admino-me-image-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border: 1px solid #cbd8e8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--admino-me-muted);
+}
+
+.admino-me-image-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.admino-me-image-preview .dashicons {
+    width: 19px;
+    height: 19px;
+    font-size: 19px;
+}
+
+.admino-me-remove-icon,
+.admino-me-delete-folder {
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+    border: 1px solid #dfc7c7 !important;
+    border-radius: 7px !important;
+    background: #fff !important;
+    color: #a52c2c !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    text-decoration: none !important;
+}
+
+.admino-me-remove-icon:hover,
+.admino-me-delete-folder:hover {
+    border-color: #b32d2e !important;
+    background: #fff5f5 !important;
+    color: #8a2424 !important;
+}
+
+.admino-me-folder-main {
+    display: flex;
+    flex: 1 1 150px;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.admino-me-folder .admino-me-image-control {
+    margin-left: auto;
+}
+
+.admino-me-folder .admino-me-image-control > .button,
+.admino-me-folder > .admino-me-delete-folder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 40px;
+    min-height: 40px !important;
+    margin: 0;
+    padding: 0 10px !important;
+    white-space: nowrap;
+}
+
+.admino-me-folder .admino-me-image-preview {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+}
+
+.admino-me-subgroup {
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px solid #dfe7f1;
+    border-radius: 13px;
+    background: #fbfcfe;
+}
+
+.admino-me-subgroup:first-child {
+    margin-top: 0;
+}
+
+.admino-me-subgroup-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 1px 4px 12px;
+}
+
+.admino-me-subgroup-heading .dashicons {
+    color: var(--admino-me-accent);
+}
+
+.admino-me-subgroup-heading h4 {
+    margin: 0 0 2px;
+    font-size: 14px;
+}
+
+.admino-me-count {
+    margin-right: auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--admino-me-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.admino-me-sub-list {
+    padding: 8px;
+    border: 1px dashed #c9d4e2;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.admino-me-sub-list:empty {
+    display: none;
+}
+
+/* Disabling the feature must never make its own switch or save action unreachable. */
+.admino-menu-editor.admino-me-disabled .admino-me-section {
+    opacity: .62;
+    filter: saturate(.72);
+}
+
+.admino-menu-editor.admino-me-disabled .admino-me-enable {
+    border-color: #d0d5dd;
+    background: #f2f4f7;
+    color: #667085;
+}
+
+@media (max-width: 900px) {
+    .admino-me-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admino-me-header-controls {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .admino-me-toolbar {
+        align-items: flex-start;
+    }
+
+    .admino-me-item,
+    .admino-me-folder {
+        align-items: flex-start;
+    }
+
+    .admino-me-field {
+        min-width: calc(50% - 30px);
+    }
+
+    .admino-me-folder .admino-me-image-control {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admino-me-header,
+    .admino-me-section {
+        padding: 18px 16px;
+        border-radius: 13px;
+    }
+
+    .admino-me-section-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admino-me-toolbar {
+        width: 100%;
+    }
+
+    .admino-me-toolbar-actions,
+    .admino-me-toolbar .button,
+    .admino-me-section-title .button {
+        width: 100%;
+    }
+
+    .admino-me-field,
+    .admino-me-folder-main,
+    .admino-me-item-name {
+        width: 100%;
+        min-width: 100%;
+        max-width: none;
+    }
+
+    .admino-me-image-control {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admino-menu-editor *,
+    .admino-menu-editor *::before,
+    .admino-menu-editor *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

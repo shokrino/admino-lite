@@ -1,0 +1,480 @@
+body.js .admino-welcome-card[data-admino-welcome-pending] {
+    display: none;
+}
+
+.admino-welcome-card {
+    --admino-welcome-bg: #fff;
+    --admino-welcome-accent: #6f46bb;
+    --admino-welcome-title: #101828;
+    --admino-welcome-text: #667085;
+    --admino-welcome-border: 1px solid #e4e9f1;
+    --admino-welcome-radius: 16px;
+    --admino-welcome-shadow: 0 12px 34px rgba(24, 39, 75, .08);
+    --admino-welcome-button-text: #fff;
+    --admino-welcome-secondary-bg: #fff;
+    --admino-welcome-secondary-text: #344054;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 248px;
+    align-items: center;
+    clear: both;
+    width: 100%;
+    gap: 40px;
+    min-height: 224px;
+    margin: 10px 0 24px;
+    padding: 38px 42px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: var(--admino-welcome-border);
+    border-radius: var(--admino-welcome-radius);
+    background: var(--admino-welcome-bg);
+    box-shadow: var(--admino-welcome-shadow);
+    color: var(--admino-welcome-text);
+    font-family: inherit;
+    isolation: isolate;
+    animation: adminoWelcomeIn .2s ease-out both;
+}
+
+.admino-welcome-card::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .48);
+}
+
+.admino-welcome-card *,
+.admino-welcome-card *::before,
+.admino-welcome-card *::after {
+    box-sizing: border-box;
+}
+
+.admino-welcome-card.admino-welcome-bg-soft {
+    background: var(--admino-welcome-bg);
+    background: color-mix(in srgb, var(--admino-welcome-bg) 92%, var(--admino-welcome-accent) 8%);
+}
+
+.admino-welcome-card.admino-welcome-bg-gradient {
+    background: linear-gradient(135deg, var(--admino-welcome-bg) 0%, var(--admino-welcome-bg) 100%);
+    background: linear-gradient(135deg, var(--admino-welcome-bg) 0%, color-mix(in srgb, var(--admino-welcome-bg) 87%, var(--admino-welcome-accent) 13%) 100%);
+}
+
+.admino-welcome-card.admino-welcome-bg-glass {
+    background: rgba(255, 255, 255, .88);
+    background: color-mix(in srgb, var(--admino-welcome-bg) 90%, transparent 10%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.admino-welcome-content {
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+}
+
+.admino-welcome-brand {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-bottom: 20px;
+}
+
+.admino-welcome-brand img {
+    display: block;
+    width: auto;
+    max-width: 210px;
+    object-fit: contain;
+}
+
+.admino-welcome-logo-small .admino-welcome-brand img {
+    max-height: 28px;
+}
+
+.admino-welcome-logo-medium .admino-welcome-brand img {
+    max-height: 40px;
+}
+
+.admino-welcome-logo-large .admino-welcome-brand img {
+    max-height: 56px;
+}
+
+.admino-welcome-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: var(--admino-welcome-accent);
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: .065em;
+    text-transform: uppercase;
+}
+
+.admino-welcome-eyebrow span {
+    width: 19px;
+    height: 2px;
+    border-radius: 99px;
+    background: currentColor;
+    opacity: .72;
+}
+
+.admino-welcome-title {
+    max-width: 760px;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: var(--admino-welcome-title) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: inherit !important;
+    font-size: clamp(23px, 2.1vw, 32px) !important;
+    line-height: 1.45 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.018em;
+}
+
+.admino-welcome-description {
+    max-width: 740px;
+    color: var(--admino-welcome-text);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.admino-welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.admino-welcome-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 18px;
+    border-radius: 11px;
+    text-decoration: none !important;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+.admino-welcome-button:focus-visible,
+.admino-welcome-dismiss:focus-visible {
+    outline: 3px solid rgba(111, 70, 187, .24);
+    outline: 3px solid color-mix(in srgb, var(--admino-welcome-accent) 28%, transparent);
+    outline-offset: 2px;
+}
+
+.admino-welcome-button-primary {
+    border: 1px solid var(--admino-welcome-accent);
+    background: var(--admino-welcome-accent);
+    color: var(--admino-welcome-button-text) !important;
+    box-shadow: 0 8px 18px rgba(111, 70, 187, .2);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--admino-welcome-accent) 24%, transparent);
+}
+
+.admino-welcome-button-primary svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rtl .admino-welcome-button-primary svg {
+    transform: scaleX(-1);
+}
+
+.admino-welcome-button-secondary {
+    border: 1px solid rgba(102, 112, 133, .2);
+    border-color: color-mix(in srgb, var(--admino-welcome-text) 20%, transparent);
+    background: var(--admino-welcome-secondary-bg);
+    color: var(--admino-welcome-secondary-text) !important;
+}
+
+.admino-welcome-button:hover {
+    transform: translateY(-1px);
+}
+
+.admino-welcome-button-primary:hover {
+    filter: brightness(.98);
+    box-shadow: 0 10px 22px rgba(111, 70, 187, .27);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--admino-welcome-accent) 31%, transparent);
+}
+
+.admino-welcome-button-secondary:hover {
+    border-color: var(--admino-welcome-accent);
+    filter: brightness(.98);
+}
+
+.admino-welcome-visual {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 210px;
+    height: 170px;
+    justify-self: end;
+}
+
+.admino-welcome-icon {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border: 1px solid rgba(111, 70, 187, .18);
+    border-color: color-mix(in srgb, var(--admino-welcome-accent) 18%, transparent);
+    border-radius: 25px;
+    background: rgba(111, 70, 187, .1);
+    background: color-mix(in srgb, var(--admino-welcome-accent) 11%, var(--admino-welcome-bg));
+    color: var(--admino-welcome-accent);
+    box-shadow: 0 16px 42px rgba(111, 70, 187, .14);
+    box-shadow: 0 16px 42px color-mix(in srgb, var(--admino-welcome-accent) 14%, transparent);
+    transform: rotate(-3deg);
+}
+
+.admino-welcome-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admino-welcome-icon img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.admino-welcome-icon.has-custom-icon {
+    background: var(--admino-welcome-bg);
+}
+
+.admino-welcome-visual-ring {
+    position: absolute;
+    border: 1px solid rgba(111, 70, 187, .14);
+    border-color: color-mix(in srgb, var(--admino-welcome-accent) 14%, transparent);
+    border-radius: 999px;
+}
+
+.admino-welcome-visual-ring-one {
+    width: 146px;
+    height: 146px;
+}
+
+.admino-welcome-visual-ring-two {
+    width: 198px;
+    height: 198px;
+    opacity: .55;
+}
+
+.admino-welcome-decoration {
+    position: absolute;
+    z-index: 0;
+    border-radius: 999px;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.admino-welcome-decoration-one {
+    inset-inline-end: -80px;
+    top: -110px;
+    width: 300px;
+    height: 300px;
+    background: rgba(111, 70, 187, .08);
+    background: color-mix(in srgb, var(--admino-welcome-accent) 8%, transparent);
+}
+
+.admino-welcome-decoration-two {
+    inset-inline-end: 120px;
+    bottom: -150px;
+    width: 250px;
+    height: 250px;
+    background: rgba(111, 70, 187, .05);
+    background: color-mix(in srgb, var(--admino-welcome-accent) 5%, transparent);
+}
+
+.admino-welcome-dismiss {
+    position: absolute;
+    z-index: 5;
+    inset-inline-end: 12px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--admino-welcome-text);
+    cursor: pointer;
+    opacity: .7;
+    transition: opacity .15s ease, background-color .15s ease;
+}
+
+.admino-welcome-dismiss:hover {
+    opacity: 1;
+    background: rgba(102, 112, 133, .08);
+    background: color-mix(in srgb, var(--admino-welcome-text) 8%, transparent);
+}
+
+.admino-welcome-dismiss:disabled {
+    cursor: wait;
+    opacity: .45;
+}
+
+.admino-welcome-dismiss svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.admino-welcome-status {
+    position: absolute;
+    z-index: 6;
+    inset-inline: 18px;
+    bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid #f1b8b8;
+    border-radius: 9px;
+    background: #fff5f5;
+    color: #a32727;
+    font-size: 12px;
+    text-align: center;
+}
+
+.admino-welcome-align-center .admino-welcome-content {
+    text-align: center;
+}
+
+.admino-welcome-align-center .admino-welcome-eyebrow,
+.admino-welcome-align-center .admino-welcome-actions {
+    justify-content: center;
+}
+
+.admino-welcome-align-right .admino-welcome-content {
+    text-align: right;
+}
+
+.admino-welcome-align-left .admino-welcome-content {
+    text-align: left;
+}
+
+.admino-welcome-card.is-dismissing {
+    pointer-events: none;
+    animation: adminoWelcomeOut .22s ease-in forwards;
+}
+
+@keyframes adminoWelcomeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes adminoWelcomeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .admino-welcome-card,
+    .admino-welcome-card.is-dismissing {
+        animation: none;
+    }
+
+    .admino-welcome-card.is-dismissing {
+        opacity: 0;
+    }
+
+    .admino-welcome-button {
+        transition: none;
+    }
+}
+
+@media (max-width:960px) {
+    .admino-welcome-card {
+        grid-template-columns: minmax(0, 1fr) 170px;
+        gap: 22px;
+        padding: 30px;
+    }
+
+    .admino-welcome-visual {
+        width: 160px;
+    }
+}
+
+@media (max-width:782px) {
+    .admino-welcome-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        margin: 10px 0 20px;
+        padding: 26px 20px;
+    }
+
+    .admino-welcome-visual {
+        width: 100%;
+        height: 108px;
+        justify-self: stretch;
+        order: -1;
+    }
+
+    .admino-welcome-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+    }
+
+    .admino-welcome-icon svg,
+    .admino-welcome-icon img {
+        width: 31px;
+        height: 31px;
+    }
+
+    .admino-welcome-visual-ring-one {
+        width: 100px;
+        height: 100px;
+    }
+
+    .admino-welcome-visual-ring-two {
+        width: 138px;
+        height: 138px;
+    }
+
+    .admino-welcome-actions {
+        align-items: stretch;
+    }
+
+    .admino-welcome-button {
+        flex: 1 1 160px;
+    }
+}

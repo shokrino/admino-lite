@@ -1,14 +1,31 @@
 /* Dark Mode برای محتوای داخل ویرایشگر TinyMCE */
 body {
-    background-color: #2d2e30 !important;
-    color: #e8eaed !important;
+    color-scheme: dark;
+    background-color: #191e28 !important;
+    color: #e2e8f0 !important;
+    caret-color: #b8adff;
 }
 a {
-    color: #8ab4f8 !important;
+    color: #b8adff !important;
 }
 h1, h2, h3, h4, h5, h6 {
-    color: #ffffff !important;
+    color: #f8fafc !important;
 }
 table, th, td {
-    border-color: #5f6368 !important;
+    border-color: #3b4658 !important;
+}
+blockquote {
+    border-color: #8b7cf6 !important;
+    color: #cbd5e1 !important;
+}
+pre, code {
+    background: #11151d !important;
+    color: #d8dee9 !important;
+}
+hr {
+    border-color: #3b4658 !important;
+}
+::selection {
+    background: rgba(139, 124, 246, .35);
+    color: #ffffff;
 }

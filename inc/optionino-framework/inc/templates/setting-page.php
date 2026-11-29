@@ -1,7 +1,5 @@
 <?php defined( 'ABSPATH' ) || exit;
 
-$optionino_instance = new OPTNNO();
-$optionino_instance->admin_scripts();
 OPTNNO_Builder::container_start();
 OPTNNO_Builder::title($settings['dev_title']);
 do_action("optionino_before_setting_{$settings['dev_name']}");

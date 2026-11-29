@@ -1,0 +1,419 @@
+/* Scoped to the Welcome tab so Optionino and other Admino settings keep their own layout. */
+#custom_welcome_tab {
+    position: relative;
+}
+
+#custom_welcome_tab .admino-welcome-preview-wrap[hidden],
+#custom_welcome_tab .admino-welcome-settings-heading[hidden] {
+    display: none !important;
+}
+
+#custom_welcome_tab .optionino-box-option {
+    border-radius: 12px;
+}
+
+#custom_welcome_tab #container-admino_custom_welcome_box-0 {
+    position: relative;
+    margin-bottom: 16px;
+    padding: 24px 26px !important;
+    overflow: hidden;
+    border: 1px solid #e4e9f2 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 10px 28px rgba(24, 39, 75, .06);
+}
+
+#custom_welcome_tab .admino-welcome-settings-heading {
+    margin: 30px 0 10px;
+    padding: 0 5px 12px;
+    border-bottom: 1px solid #e9edf4;
+    color: #101828;
+}
+
+#custom_welcome_tab .admino-welcome-settings-heading strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 800;
+}
+
+#custom_welcome_tab .admino-welcome-settings-heading span {
+    display: block;
+    margin-top: 3px;
+    color: #7f8a9d;
+    font-size: 11px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+#custom_welcome_tab .admino-welcome-preview-wrap {
+    margin: 0 0 26px;
+    padding: 16px;
+    border: 1px solid #e2e7f0;
+    border-radius: 20px;
+    background: #f5f7fb;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+#custom_welcome_tab .admino-welcome-preview-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 2px 13px;
+    color: #344054;
+}
+
+#custom_welcome_tab .admino-welcome-preview-label>div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 8px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-label strong {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#custom_welcome_tab .admino-welcome-preview-label small {
+    grid-column: 2;
+    margin-top: 2px;
+    color: #98a2b3;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+#custom_welcome_tab .admino-welcome-preview-dot {
+    grid-row: 1/3;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22a06b;
+    box-shadow: 0 0 0 4px rgba(34, 160, 107, .1);
+}
+
+#custom_welcome_tab .admino-welcome-preview-wrap.is-disabled .admino-welcome-preview-dot {
+    background: #98a2b3;
+    box-shadow: 0 0 0 4px rgba(152, 162, 179, .12);
+}
+
+#custom_welcome_tab .admino-welcome-preview-stage {
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+    border: 1px solid #e8ecf3;
+    border-radius: 15px;
+    background-color: #eef1f6;
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, .5) 25%, transparent 25%), linear-gradient(-45deg, rgba(255, 255, 255, .5) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, .5) 75%), linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, .5) 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card {
+    --preview-accent: #6f46bb;
+    --preview-bg: #fff;
+    --preview-title: #101828;
+    --preview-text: #667085;
+    --preview-border: #e4e9f1;
+    --preview-button-text: #fff;
+    --preview-secondary-bg: #fff;
+    --preview-secondary-text: #344054;
+    --preview-radius: 16px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 145px;
+    align-items: center;
+    gap: 24px;
+    min-height: 178px;
+    padding: 28px 30px;
+    overflow: hidden;
+    border: 0 solid var(--preview-border);
+    border-radius: var(--preview-radius);
+    background: var(--preview-bg);
+    box-shadow: 0 10px 30px rgba(24, 39, 75, .08);
+    font-family: inherit;
+    transition: opacity .18s ease, filter .18s ease;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -70px;
+    top: -100px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(111, 70, 187, .07);
+    background: color-mix(in srgb, var(--preview-accent) 7%, transparent);
+    pointer-events: none;
+}
+
+#custom_welcome_tab .admino-welcome-preview-wrap.is-disabled .admino-welcome-preview-card {
+    opacity: .62;
+    filter: saturate(.65);
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.has-border {
+    border-width: 1px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.shadow-none {
+    box-shadow: none;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.shadow-medium {
+    box-shadow: 0 18px 44px rgba(24, 39, 75, .12);
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.bg-soft {
+    background: var(--preview-bg);
+    background: color-mix(in srgb, var(--preview-bg) 92%, var(--preview-accent) 8%);
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.bg-gradient {
+    background: linear-gradient(135deg, var(--preview-bg), var(--preview-bg));
+    background: linear-gradient(135deg, var(--preview-bg), color-mix(in srgb, var(--preview-bg) 87%, var(--preview-accent) 13%));
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.bg-glass {
+    background: rgba(255, 255, 255, .86);
+    background: color-mix(in srgb, var(--preview-bg) 88%, transparent 12%);
+    backdrop-filter: blur(14px);
+}
+
+#custom_welcome_tab .admino-welcome-preview-content {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+#custom_welcome_tab .admino-welcome-preview-logo {
+    display: none;
+    width: auto;
+    max-width: 150px;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+#custom_welcome_tab .admino-welcome-preview-logo.is-visible {
+    display: block;
+}
+
+#custom_welcome_tab .admino-welcome-preview-logo.logo-small {
+    max-height: 28px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-logo.logo-medium {
+    max-height: 40px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-logo.logo-large {
+    max-height: 56px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 7px;
+    color: var(--preview-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+#custom_welcome_tab .admino-welcome-preview-eyebrow::before {
+    content: "";
+    width: 15px;
+    height: 2px;
+    border-radius: 99px;
+    background: currentColor;
+}
+
+#custom_welcome_tab .admino-welcome-preview-title {
+    margin: 0 0 8px;
+    color: var(--preview-title);
+    font-size: 24px;
+    line-height: 1.5;
+    font-weight: 800;
+}
+
+#custom_welcome_tab .admino-welcome-preview-description {
+    max-width: 650px;
+    color: var(--preview-text);
+    font-size: 12px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+#custom_welcome_tab .admino-welcome-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#custom_welcome_tab .admino-welcome-preview-primary {
+    background: var(--preview-accent);
+    color: var(--preview-button-text);
+    box-shadow: 0 7px 15px rgba(111, 70, 187, .2);
+}
+
+#custom_welcome_tab .admino-welcome-preview-secondary {
+    border: 1px solid var(--preview-border);
+    color: var(--preview-secondary-text);
+    background: var(--preview-secondary-bg);
+}
+
+#custom_welcome_tab .admino-welcome-preview-visual {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 122px;
+    height: 122px;
+    justify-self: end;
+}
+
+#custom_welcome_tab .admino-welcome-preview-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(111, 70, 187, .14);
+    border-color: color-mix(in srgb, var(--preview-accent) 14%, transparent);
+    border-radius: 50%;
+}
+
+#custom_welcome_tab .admino-welcome-preview-icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    border: 1px solid rgba(111, 70, 187, .15);
+    border-radius: 20px;
+    background: rgba(111, 70, 187, .1);
+    background: color-mix(in srgb, var(--preview-accent) 10%, var(--preview-bg));
+    color: var(--preview-accent);
+    box-shadow: 0 12px 32px rgba(111, 70, 187, .14);
+    transform: rotate(-3deg);
+}
+
+#custom_welcome_tab .admino-welcome-preview-icon .dashicons {
+    width: 30px;
+    height: 30px;
+    font-size: 30px;
+}
+
+#custom_welcome_tab .admino-welcome-preview-icon .dashicons[hidden],
+#custom_welcome_tab .admino-welcome-preview-icon.has-custom-icon .dashicons {
+    display: none !important;
+}
+
+#custom_welcome_tab .admino-welcome-preview-custom-icon {
+    display: none;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+#custom_welcome_tab .admino-welcome-preview-custom-icon.is-visible {
+    display: block;
+}
+
+#custom_welcome_tab .admino-welcome-preview-dismiss {
+    position: absolute;
+    z-index: 4;
+    inset-inline-end: 8px;
+    top: 8px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--preview-text);
+    font-size: 22px;
+    line-height: 1;
+    opacity: .7;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.align-center .admino-welcome-preview-content {
+    text-align: center;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.align-center .admino-welcome-preview-eyebrow,
+#custom_welcome_tab .admino-welcome-preview-card.align-center .admino-welcome-preview-actions {
+    justify-content: center;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.align-left .admino-welcome-preview-content {
+    text-align: left;
+}
+
+#custom_welcome_tab .admino-welcome-preview-card.align-right .admino-welcome-preview-content {
+    text-align: right;
+}
+
+#custom_welcome_tab .admino-welcome-preview-help {
+    margin: 10px 3px 0;
+    color: #8b95a7;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+#custom_welcome_tab .optionino-select,
+#custom_welcome_tab select {
+    min-height: 44px;
+}
+
+#custom_welcome_tab :is(input, select, textarea, button):focus-visible {
+    outline: 3px solid rgba(111, 70, 187, .2);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+    #custom_welcome_tab .admino-welcome-preview-card {
+        transition: none;
+    }
+}
+
+@media (max-width:900px) {
+    #custom_welcome_tab .admino-welcome-preview-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    #custom_welcome_tab .admino-welcome-preview-visual {
+        display: none;
+    }
+}
+
+@media (max-width:600px) {
+    #custom_welcome_tab .admino-welcome-preview-label {
+        align-items: flex-start;
+    }
+
+    #custom_welcome_tab .admino-welcome-preview-label small {
+        display: none;
+    }
+
+    #custom_welcome_tab .admino-welcome-preview-stage {
+        padding: 6px;
+    }
+
+    #custom_welcome_tab .admino-welcome-preview-card {
+        padding: 22px 18px;
+    }
+}

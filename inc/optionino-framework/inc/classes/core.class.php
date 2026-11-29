@@ -12,32 +12,46 @@ class OPTNNO {
         public static $tabs = array();
         public static $fields = array();
         public function __construct() {
-            add_action('init', [$this,'setup']);
-            add_action('after_setup_theme', [$this,'setup']);
-            add_action('switch_theme', [$this,'setup']);
-            add_action('wp_enqueue_scripts', [$this,'wp_scripts']);
-            add_action('wp_head', [$this,'wp_head']);
             add_action('admin_menu', [$this,'create_menu']);
+            add_action('admin_enqueue_scripts', [$this,'admin_scripts']);
             add_action( 'init', [$this,'optionino_load_textdomain'] );
             $this->setup_defaults();
         }
         
-        public function setup() {
-
-        }
         public function setup_defaults() {
-            $get_fields = self::$fields;
-            foreach ($get_fields as $dev_name => $tabs) {
-                foreach ($tabs as $tab_name => $arrays) {
-                    foreach ($arrays as $names => $field) {
-                        $field_value = optionino_get($dev_name,$field['id']);
-                        if (empty($field_value) && !empty($field['default'])) {
-                            $saved_data = get_option($dev_name, array());
-                            $saved_data[$field['id']] = $field['default'];
-                            update_option($dev_name, $saved_data);
-                        }
-                    }
+            foreach (self::$fields as $dev_name => $tabs) {
+                self::save_missing_defaults($dev_name, $tabs);
+            }
+        }
+
+        private static function save_missing_defaults($dev_name, $tabs) {
+            if ( ! empty( self::$settings[$dev_name]['defaults_managed_externally'] ) ) {
+                return;
+            }
+            $saved_data = get_option($dev_name, array());
+            $saved_data = is_array($saved_data) ? $saved_data : array();
+            $changed = false;
+
+            foreach ($tabs as $fields) {
+                if (!is_array($fields)) {
+                    continue;
                 }
+                foreach ($fields as $field) {
+                    if (!isset($field['id']) || !array_key_exists('default', $field) || array_key_exists($field['id'], $saved_data)) {
+                        continue;
+                    }
+
+                    $default = $field['default'];
+                    if (isset($field['type']) && 'switcher' === $field['type']) {
+                        $default = filter_var($default, FILTER_VALIDATE_BOOLEAN) ? 'true' : 'false';
+                    }
+                    $saved_data[$field['id']] = $default;
+                    $changed = true;
+                }
+            }
+
+            if ($changed) {
+                update_option($dev_name, $saved_data);
             }
         }
         public static function set_config($dev_name, $settings) {
@@ -106,30 +120,12 @@ class OPTNNO {
             foreach ($tabfields as $tab => $fields) {
                 self::$fields[$dev_name][$tab] = $fields;
             }
-            $get_fields = self::$fields;
-            $fields_defaults = array();
-            foreach ($get_fields as $dev_name => $tabs) {
-                foreach ($tabs as $tab_name => $arrays) {
-                    foreach ($arrays as $names => $field) {
-                        foreach ($fields as $field) {
-                            if (!empty($field['default'])) {
-                                $fields_defaults[$field['id']] = $field['default'];
-                            }
-                        }
-                    }
-                }
-                $is_set_dev = get_option($dev_name, "");
-                if (empty($is_set_dev)) {
-                    OPTNNO_Ajax_Handler::defaults($dev_name, $fields_defaults);
-                }
-            }
+            self::save_missing_defaults($dev_name, $tabfields);
         }
         public function create_menu() {
             $settings = self::$settings;
-            $tabs = self::$tabs;
             if (is_array($settings)) {
                 foreach ($settings as $dev_name => $settings) {
-                    $tab_settings = isset($tabs[$dev_name]) ? $tabs[$dev_name] : array();
                     if ($settings['menu_type'] == 'menu') {
                         add_menu_page(
                             $settings['dev_title'],
@@ -166,26 +162,31 @@ class OPTNNO {
             _e('Options Page powered by <a href="https://github.com/shokrino/optionino-framework" target="_blank">Optionino Framework</a>',OPTNNO_TEXTDOMAIN);
         }
         public function optionino_load_textdomain() {
-            load_plugin_textdomain( OPTNNO_TEXTDOMAIN, false,basename( OPTNNO_PATH ) . '/languages/' );
+            load_plugin_textdomain( OPTNNO_TEXTDOMAIN, false, dirname( plugin_basename( OPTNNO_PATH . 'optionino-framework.php' ) ) . '/languages/' );
         }
-        public function wp_scripts() {
-            wp_enqueue_script('jquery');
-        }
-        public function admin_scripts() {
+        public function admin_scripts( $hook = '' ) {
+            $page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? wp_unslash( $_GET['page'] ) : '';
+            $is_settings_page = false;
+            foreach ( self::$settings as $settings ) {
+                if ( isset( $settings['page_slug'], $settings['page_capability'] ) && $page === $settings['page_slug'] && current_user_can( $settings['page_capability'] ) ) {
+                    $is_settings_page = true;
+                    break;
+                }
+            }
+            if ( ! $is_settings_page ) {
+                return;
+            }
             if (!did_action('wp_enqueue_media')) {
                 wp_enqueue_media();
             }
             wp_enqueue_style('wp-color-picker');
             wp_enqueue_script('wp-color-picker');
-            wp_enqueue_style( 'optionino-settings-page', OPTNNO_ASSETS.'css/setting.css', array(), false, 'all');
-            wp_enqueue_script( 'optionino-settings-page', OPTNNO_ASSETS.'js/setting.js' , array() , false , true);
+            wp_enqueue_style( 'optionino-settings-page', OPTNNO_ASSETS.'css/setting.css', array( 'wp-color-picker' ), OPTNNO_VERSION, 'all');
+            wp_enqueue_script( 'optionino-settings-page', OPTNNO_ASSETS.'js/setting.js', array( 'wp-color-picker' ), OPTNNO_VERSION . '-cleanup-1', true);
             wp_localize_script( 'optionino-settings-page', 'data_optionino', array(
                 'ajax_url' => admin_url( 'admin-ajax.php' ),
                 'nonce' => wp_create_nonce('optionino_nonce')
             ));
-        }
-        public function wp_head() {
-
         }
     }
     new OPTNNO;

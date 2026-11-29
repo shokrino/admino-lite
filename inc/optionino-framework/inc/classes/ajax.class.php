@@ -47,7 +47,6 @@ if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) ) {
 
         public function __construct() {
             add_action( 'wp_ajax_save_optionino_data',        array( $this, 'save_optionino_data' ) );
-            add_action( 'wp_ajax_nopriv_save_optionino_data', array( $this, 'save_optionino_data' ) );
         }
 
         /**
@@ -55,6 +54,10 @@ if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) ) {
          */
         public static function save_optionino_data() {
             check_ajax_referer( 'optionino_nonce', 'security' );
+
+            if ( ! current_user_can( 'manage_options' ) ) {
+                wp_send_json_error( array( 'message' => __( 'شما اجازه ذخیره این تنظیمات را ندارید.', OPTNNO_TEXTDOMAIN ) ), 403 );
+            }
 
             $dev_name = isset( $_POST['dev_name'] ) ? sanitize_text_field( wp_unslash( $_POST['dev_name'] ) ) : '';
             $data     = $_POST;
@@ -102,6 +105,10 @@ if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) ) {
                         $sanitized_value = (int) sanitize_text_field( wp_unslash( $data[ $field_id ] ) );
                         break;
 
+                    case 'textarea':
+                        $sanitized_value = is_string( $data[ $field_id ] ) ? sanitize_textarea_field( wp_unslash( $data[ $field_id ] ) ) : '';
+                        break;
+
                     case 'switcher':
                         $flag            = is_string( $data[ $field_id ] ) ? $data[ $field_id ] : '';
                         $sanitized_value = ( $flag === 'off' ) ? 'false' : 'true';
@@ -109,6 +116,14 @@ if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) ) {
 
                     case 'tinymce':
                         $sanitized_value = is_string( $data[ $field_id ] ) ? wp_unslash( $data[ $field_id ] ) : '';
+                        break;
+
+                    case 'code_editor':
+                        // Keep CSS as code; sanitize_text_field() would destroy
+                        // selectors, braces, indentation and CSS strings.
+                        $sanitized_value = is_string( $data[ $field_id ] ) ? wp_unslash( $data[ $field_id ] ) : '';
+                        // Prevent HTML raw-text termination without rebuilding tags.
+                        $sanitized_value = str_ireplace( '</style', '\\3C /style', $sanitized_value );
                         break;
 
                     case 'color':
@@ -189,9 +204,10 @@ if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) ) {
             }
 
             update_option( $dev_name, $saved_data );
-            // delete_option( $dev_name ); // for debugging only
         }
     }
 
-    new OPTNNO_Ajax_Handler();
+    if ( ! defined( 'ADMNL_DEFER_SETTINGS_CLASSES' ) || ! ADMNL_DEFER_SETTINGS_CLASSES ) {
+        new OPTNNO_Ajax_Handler();
+    }
 }

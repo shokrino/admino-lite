@@ -70,14 +70,37 @@ if ( ! $__OPTNNO_SKIP ) {
         @include_once OPTNNO_INC . 'functions.php';
     }
 
-    if ( ! class_exists( 'OPTNNO_Secure', false ) && file_exists( OPTNNO_CLSS . 'secure.class.php' ) ) {
-        @include_once OPTNNO_CLSS . 'secure.class.php';
-    }
-    if ( ! class_exists( 'OPTNNO_Builder', false ) && file_exists( OPTNNO_CLSS . 'builder.class.php' ) ) {
-        @include_once OPTNNO_CLSS . 'builder.class.php';
-    }
-    if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) && file_exists( OPTNNO_CLSS . 'ajax.class.php' ) ) {
-        @include_once OPTNNO_CLSS . 'ajax.class.php';
+    if ( defined( 'ADMNL_DEFER_SETTINGS_CLASSES' ) && ADMNL_DEFER_SETTINGS_CLASSES ) {
+        if ( ! function_exists( 'optionino_autoload_settings_class' ) ) {
+            function optionino_autoload_settings_class( $class ) {
+                $files = array(
+                    'optnno_secure' => 'secure.class.php',
+                    'optnno_builder' => 'builder.class.php',
+                    'optnno_ajax_handler' => 'ajax.class.php',
+                );
+                $class = strtolower( $class );
+                if ( isset( $files[$class] ) ) {
+                    require_once OPTNNO_CLSS . $files[$class];
+                }
+            }
+        }
+        spl_autoload_register( 'optionino_autoload_settings_class' );
+        if ( ! function_exists( 'optionino_save_deferred_settings' ) ) {
+            function optionino_save_deferred_settings() {
+                OPTNNO_Ajax_Handler::save_optionino_data();
+            }
+        }
+        add_action( 'wp_ajax_save_optionino_data', 'optionino_save_deferred_settings' );
+    } else {
+        if ( ! class_exists( 'OPTNNO_Secure', false ) && file_exists( OPTNNO_CLSS . 'secure.class.php' ) ) {
+            @include_once OPTNNO_CLSS . 'secure.class.php';
+        }
+        if ( ! class_exists( 'OPTNNO_Builder', false ) && file_exists( OPTNNO_CLSS . 'builder.class.php' ) ) {
+            @include_once OPTNNO_CLSS . 'builder.class.php';
+        }
+        if ( ! class_exists( 'OPTNNO_Ajax_Handler', false ) && file_exists( OPTNNO_CLSS . 'ajax.class.php' ) ) {
+            @include_once OPTNNO_CLSS . 'ajax.class.php';
+        }
     }
     if ( ! class_exists( 'OPTNNO', false ) && file_exists( OPTNNO_CLSS . 'core.class.php' ) ) {
         @include_once OPTNNO_CLSS . 'core.class.php';

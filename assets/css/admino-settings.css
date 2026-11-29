@@ -1,0 +1,164 @@
+/* Admino's settings use one UI palette across all dashboard presets. */
+body.toplevel_page_admnl_option_settings #optionino {
+    --optionino-main-font: var(--admino-lite-font-family-name, sans-serif);
+    --admino-settings-bg: #f6f7fb;
+    --admino-settings-surface: #fff;
+    --admino-settings-raised: #fafbfc;
+    --admino-settings-soft: #f7f9fc;
+    --admino-settings-text: #172033;
+    --admino-settings-muted: #667085;
+    --admino-settings-border: #dfe7f1;
+    --admino-settings-accent: var(--optionino-main-color, #6f46bb);
+    color-scheme: light;
+    color: var(--admino-settings-text);
+    font-family: var(--optionino-main-font);
+    letter-spacing: normal;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino {
+    --admino-settings-bg: #10131a;
+    --admino-settings-surface: #191e28;
+    --admino-settings-raised: #202632;
+    --admino-settings-soft: #293140;
+    --admino-settings-text: #f1f5f9;
+    --admino-settings-muted: #94a3b8;
+    --admino-settings-border: #343d4d;
+    --admino-settings-accent: color-mix(in srgb, var(--optionino-main-color, #6f46bb) 58%, #fff);
+    color-scheme: dark;
+}
+
+#optionino :is(.optionino-input, .optionino-select, .button, .tablinks, .submit-optionino) {
+    font-family: var(--optionino-main-font);
+}
+
+#optionino :is(.optionino-header, .optionino-section) {
+    background-color: var(--admino-settings-surface);
+    color: var(--admino-settings-text);
+}
+
+#optionino :is(.optionino-header-title, .optionino-title-tab-options, .optionino-form-label) {
+    color: var(--admino-settings-text);
+}
+
+#optionino :is(.optionino-desc-tab-options, .optionino-box-option > p) {
+    color: var(--admino-settings-muted);
+}
+
+#optionino .optionino-section .tablinks {
+    color: var(--admino-settings-text);
+}
+
+#optionino .optionino-section :is(.optionino-input, select, textarea):not(.CodeMirror *) {
+    background-color: var(--admino-settings-surface);
+    border-color: var(--admino-settings-border);
+    color: var(--admino-settings-text);
+}
+
+#optionino .optionino-section :is(.optionino-input, select, textarea):not(.CodeMirror *):focus {
+    border-color: var(--admino-settings-accent);
+}
+
+#optionino .admino-menu-editor {
+    --admino-me-text: var(--admino-settings-text);
+    --admino-me-muted: var(--admino-settings-muted);
+    --admino-me-border: var(--admino-settings-border);
+    --admino-me-surface: var(--admino-settings-surface);
+    --admino-me-soft: var(--admino-settings-soft);
+}
+
+#optionino .admino-rm {
+    --rm-bg: var(--admino-settings-bg);
+    --rm-surface: var(--admino-settings-surface);
+    --rm-surface-2: var(--admino-settings-raised);
+    --rm-text: var(--admino-settings-text);
+    --rm-muted: var(--admino-settings-muted);
+    --rm-border: var(--admino-settings-border);
+    --rm-accent: var(--admino-settings-accent);
+}
+
+/* Dark mode changes colors only; each settings tab owns its layout. */
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.optionino-section .tablinks:hover, .optionino-section .tablinks.active) {
+    background-color: var(--admino-settings-soft);
+    border-color: var(--admino-settings-border);
+    border-right-color: var(--admino-settings-accent);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.optionino-section .tablinks:hover, .optionino-section .tablinks.active) svg {
+    stroke: var(--admino-settings-accent);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(h1, h2, h3, h4, h5, h6, .admino-me-item-name strong, .admino-welcome-preview-label):not(.admino-welcome-preview-card *) {
+    color: var(--admino-settings-text);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(a, .button-link) {
+    color: var(--admino-settings-accent);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.description, .admino-me-header p, .admino-me-field label, .admino-me-folder-main small, .admino-me-item-name code, .admino-welcome-settings-heading span, .admino-welcome-preview-label small, .admino-welcome-preview-help) {
+    color: var(--admino-settings-muted);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.button, .admino-me-drag, .admino-me-image-preview) {
+    background-color: var(--admino-settings-raised);
+    border-color: var(--admino-settings-border);
+    color: var(--admino-settings-text);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .button-primary {
+    background-color: var(--optionino-main-color, #6f46bb);
+    border-color: var(--optionino-main-color, #6f46bb);
+    color: #fff;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.button:disabled, .button.disabled) {
+    background-color: var(--admino-settings-soft) !important;
+    border-color: var(--admino-settings-border) !important;
+    color: var(--admino-settings-muted) !important;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-header, .admino-me-section, .admino-me-item, .admino-me-folder, .admino-me-enable, .admino-me-count, .admino-custom-css-editor, .admino-custom-css-editor__heading, .admino-welcome-preview-wrap, #container-admino_custom_welcome_box-0) {
+    background: var(--admino-settings-surface);
+    border-color: var(--admino-settings-border) !important;
+    color: var(--admino-settings-text);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-item:hover, .admino-me-folder:hover, .admino-me-item-name code, .admino-me-subgroup-heading code) {
+    background-color: var(--admino-settings-soft);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-remove-icon, .admino-me-delete-folder) {
+    background: var(--admino-settings-raised) !important;
+    border-color: #75434c !important;
+    color: #fca5a5 !important;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-me-reset-button {
+    color: #fca5a5 !important;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino :is(.admino-me-status.is-success) {
+    color: #86efac;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-me-status.is-error {
+    color: #fca5a5;
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-welcome-settings-heading {
+    border-color: var(--admino-settings-border);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-welcome-preview-stage {
+    background-color: var(--admino-settings-bg);
+    background-image: none;
+    border-color: var(--admino-settings-border);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .admino-welcome-preview-wrap {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+:is(body.admino-color-dark, html.admino-theme-dark body).toplevel_page_admnl_option_settings #optionino .optionino-section img[src*="/admino-type.png"] {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15) saturate(.9);
+}

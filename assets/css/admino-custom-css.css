@@ -1,0 +1,159 @@
+.admino-custom-css-editor {
+    direction: rtl;
+    margin: 8px 0 12px;
+    background: #f8fafc;
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(31, 41, 55, .06)
+}
+
+.admino-custom-css-editor__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px 18px;
+    background: linear-gradient(135deg, #fff 0%, #f8fbff 100%);
+    border-bottom: 1px solid #e4ebf3
+}
+
+.admino-custom-css-editor__eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: #6b7f9d;
+    font: 700 10px/1.2 system-ui, sans-serif;
+    letter-spacing: 1.8px;
+    direction: ltr;
+    text-align: right
+}
+
+.admino-custom-css-editor .optionino-form-label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: #162033
+}
+
+.admino-custom-css-editor__heading p {
+    max-width: 720px;
+    margin: 0;
+    color: #71819a;
+    font-size: 12px;
+    line-height: 1.9
+}
+
+.admino-custom-css-editor__surface {
+    padding: 16px;
+    background: #111827
+}
+
+.admino-custom-css-editor__surface .CodeMirror {
+    height: 430px;
+    border: 1px solid #26354c;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #dbeafe;
+    font: 13px/1.8 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    direction: ltr;
+    text-align: left;
+    box-shadow: 0 12px 25px rgba(2, 6, 23, .2)
+}
+
+.admino-custom-css-editor__surface .CodeMirror-gutters {
+    width: 48px !important;
+    min-width: 48px;
+    background: #111c30;
+    border: 0;
+    border-right: 1px solid #26354c
+}
+
+.admino-custom-css-editor__surface .CodeMirror-gutter.CodeMirror-linenumbers {
+    width: 48px !important
+}
+
+.admino-custom-css-editor__surface .CodeMirror-linenumber {
+    box-sizing: border-box;
+    width: 48px !important;
+    color: #64748b;
+    padding: 0 12px 0 8px
+}
+
+.admino-custom-css-editor__surface .CodeMirror-cursor {
+    border-left-color: #93c5fd
+}
+
+.admino-custom-css-editor__surface .CodeMirror-selected {
+    background: #1e3a5f
+}
+
+.admino-custom-css-editor__surface .CodeMirror-activeline-background {
+    background: rgba(59, 130, 246, .08)
+}
+
+.admino-custom-css-editor__surface .CodeMirror-focused {
+    outline: 2px solid rgba(59, 130, 246, .35);
+    outline-offset: 2px
+}
+
+.admino-custom-css-editor__surface .CodeMirror-scroll {
+    min-height: 430px
+}
+
+.admino-custom-css-editor__surface .CodeMirror pre.CodeMirror-line,
+.admino-custom-css-editor__surface .CodeMirror pre.CodeMirror-line-like {
+    padding-right: 16px
+}
+
+.admino-custom-css-editor textarea {
+    width: 100%;
+    min-height: 430px;
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    line-height: 1.8
+}
+
+@media(max-width:700px) {
+    .admino-custom-css-editor__heading {
+        display: block
+    }
+
+    .admino-custom-css-editor__surface {
+        padding: 10px
+    }
+
+    .admino-custom-css-editor__surface .CodeMirror {
+        height: 360px
+    }
+
+    .admino-custom-css-editor__surface .CodeMirror-scroll {
+        min-height: 360px
+    }
+}
+
+.admino-custom-css-editor__surface .cm-s-default .cm-tag,
+.admino-custom-css-editor__surface .cm-s-default .cm-qualifier {
+    color: #7dd3fc !important
+}
+
+.admino-custom-css-editor__surface .cm-s-default .cm-variable-2,
+.admino-custom-css-editor__surface .cm-s-default .cm-def {
+    color: #c4b5fd !important
+}
+
+.admino-custom-css-editor__surface .cm-s-default .cm-property {
+    color: #fcd34d !important
+}
+
+.admino-custom-css-editor__surface .cm-s-default .cm-string {
+    color: #86efac !important
+}
+
+.admino-custom-css-editor__surface .cm-s-default .cm-comment {
+    color: #64748b !important
+}
+
+.admino-custom-css-editor__surface .cm-s-default .cm-atom {
+    color: #f9a8d4 !important
+}

@@ -223,8 +223,8 @@ body.rtl.admino-login-page-plugin .press-this a.wp-switch-editor,
 #wpadminbar > #wp-toolbar span.noticon {
     font-family: var(--admino-lite-font-family-name), sans-serif !important;
 }
-.dashicons,
-.dashicons-before:before,
+.dashicons:where(:not(.wp-menu-image)),
+.dashicons-before:where(:not(.wp-menu-image)):before,
 #wpadminbar .ab-icon,
 #wpadminbar .ab-item:before,
 #wpadminbar>#wp-toolbar>#wp-admin-bar-root-default .ab-icon,
@@ -234,7 +234,4 @@ body.rtl.admino-login-page-plugin .press-this a.wp-switch-editor,
 #adminmenu #menu-posts-elementor_library .wp-menu-image:before,
 #adminmenu #toplevel_page_elementor div.wp-menu-image:before {
     font-family: eicons !important;
-}
-#admino_options * {
-    font-family: var(--admino-font-family-name), sans-serif !important;
 }

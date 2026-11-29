@@ -2,9 +2,9 @@
 Contributors: shokrino
 Donate link: https://shokrino.com/admino-plugin/
 Tags: wp-admin style, login page style, persian font, dark mode, custom login, white label
-Requires at least: 4.7
+Requires at least: 5.3
 Tested up to: 6.6
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@ Add Persian font, themes, dark mode, and custom styles to your WordPress admin p
 
 == Description ==
 
-After activating the plugin, go to **Settings → Admino Lite** to customize:
+After activating the plugin, open the **Admino Lite** menu in the dashboard to customize:
 - Persian font for admin & login
 - Admin themes (Shokrino / Dark Mode)
 - Brand color
@@ -45,6 +45,15 @@ Yes — when dark theme is active, the classic editor & block editor both get da
 
 == Changelog ==
 
+= 1.2.0 =
+* Added Shokrino, Minimal and Glass dashboard presets with light, dark and automatic color modes
+* Added login page presets, dashboard menu editor, welcome box and role/access manager
+* Improved WordPress and WooCommerce dark-mode coverage and accessibility contrast
+* Refined admin toolbar, menu icons, Optionino settings spacing and publishing actions
+* Fixed dashboard menu ordering, role access persistence and multiple UI compatibility issues
+* Removed disconnected legacy update code, unused assets and redundant settings initialization
+* Scoped settings scripts and loaded their dependencies only on registered settings pages
+
 = 1.1.0 =
 * Added **enable/disable Persian font** option for admin & login
 * Added **Shokrino theme** and **Dark mode** for admin panel
@@ -68,6 +77,9 @@ Yes — when dark theme is active, the classic editor & block editor both get da
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+New dashboard presets and major stability, compatibility and interface improvements.
 
 = 1.1.0 =
 Major update with themes, dark mode, custom login options, white labeling, and more. Please review settings after updating.

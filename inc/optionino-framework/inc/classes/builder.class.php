@@ -193,7 +193,7 @@ class OPTNNO_Builder {
             ?>
             <label class="optionino-form-label" for="<?php echo $name; ?>"><?php echo $title; ?></label>
             <input type="text" class="optionino-input" id="<?php echo $name; ?>" name="<?php echo $name; ?>"
-                   value="<?php echo $value; ?>">
+                   value="<?php echo esc_attr($value); ?>">
             <p><?php echo $desc; ?></p>
             <?php
         }
@@ -205,7 +205,7 @@ class OPTNNO_Builder {
             ?>
             <label class="optionino-form-label" for="<?php echo $name; ?>"><?php echo $title; ?></label>
             <input type="number" class="optionino-input" id="<?php echo $name; ?>" name="<?php echo $name; ?>"
-                   value="<?php echo $value; ?>">
+                   value="<?php echo esc_attr($value); ?>">
             <p><?php echo $desc; ?></p>
             <?php
         }
@@ -217,9 +217,53 @@ class OPTNNO_Builder {
             ?>
             <label class="optionino-form-label" for="<?php echo $name; ?>"><?php echo $title; ?></label>
             <textarea class="optionino-input" id="<?php echo $name; ?>" name="<?php echo $name; ?>">
-                <?php echo $value; ?>
+                <?php echo esc_textarea($value); ?>
             </textarea>
             <p><?php echo $desc; ?></p>
+            <?php
+        }
+
+        public static function code_editor($dev_name, $field, $currentValue, $index = '') {
+            $title = !empty($field['title']) ? $field['title'] : '';
+            $desc = !empty($field['desc']) ? $field['desc'] : '';
+            $name = !empty($field['id']) ? $field['id'] . $index : '';
+            $value = is_string($currentValue) ? $currentValue : '';
+            $editor_settings = function_exists('wp_enqueue_code_editor')
+                ? wp_enqueue_code_editor(array('type' => 'text/css'))
+                : false;
+            if (!$editor_settings) {
+                $editor_settings = array();
+            }
+            $editor_settings['codemirror']['mode'] = 'css';
+            $editor_settings['codemirror']['lineNumbers'] = true;
+            $editor_settings['codemirror']['lineWrapping'] = true;
+            $editor_settings['codemirror']['indentUnit'] = 2;
+            $editor_settings['codemirror']['tabSize'] = 2;
+            ?>
+            <div class="admino-custom-css-editor">
+                <div class="admino-custom-css-editor__heading">
+                    <div>
+                        <span class="admino-custom-css-editor__eyebrow">CUSTOM CSS</span>
+                        <label class="optionino-form-label" for="<?php echo esc_attr($name); ?>"><?php echo esc_html($title); ?></label>
+                        <p><?php echo esc_html($desc); ?></p>
+                    </div>
+                </div>
+                <div class="admino-custom-css-editor__surface">
+                    <textarea class="admino-input admino-custom-css-textarea" id="<?php echo esc_attr($name); ?>" name="<?php echo esc_attr($name); ?>" spellcheck="false"><?php echo esc_textarea($value); ?></textarea>
+                </div>
+            </div>
+            <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (window.wp && wp.codeEditor && wp.codeEditor.initialize) {
+                    window.adminoCustomCssEditor = wp.codeEditor.initialize(<?php echo wp_json_encode($name); ?>, <?php echo wp_json_encode($editor_settings); ?>);
+                    if (window.adminoCustomCssEditor && window.adminoCustomCssEditor.codemirror) {
+                        window.setTimeout(function () {
+                            window.adminoCustomCssEditor.codemirror.refresh();
+                        }, 50);
+                    }
+                }
+            });
+            </script>
             <?php
         }
         public static function tinymce($dev_name, $field,$currentValue,$index = "") {
@@ -229,7 +273,7 @@ class OPTNNO_Builder {
             $value = !empty($currentValue) ? $currentValue : '';
             ?>
             <label class="optionino-form-label" for="<?php echo $name; ?>"><?php echo $title; ?></label>
-            <textarea id="<?php echo $name; ?>" name="<?php echo $name; ?>" class="optionino-input"><?php echo $value; ?></textarea>
+            <textarea id="<?php echo $name; ?>" name="<?php echo $name; ?>" class="optionino-input"><?php echo esc_textarea($value); ?></textarea>
             <p><?php echo $desc; ?></p>
             <?php wp_enqueue_editor(); ?>
             <script>
@@ -264,7 +308,7 @@ class OPTNNO_Builder {
             <div class="optionino-box-image-field">
                 <div class="inner-image-box-optionino">
                     <input type="text" class="optionino-input image-url" id="<?php echo $name; ?>" name="<?php echo $name; ?>"
-                           value="<?php echo $value; ?>">
+                           value="<?php echo esc_attr($value); ?>">
                     <input type="button" class="optionino-button upload-image-button" data-image-field="<?php echo $name; ?>" value="آپلود تصویر">
                     <p><?php echo $desc; ?></p>
                 </div>
