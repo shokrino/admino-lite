@@ -19,7 +19,8 @@
     direction: rtl;
 }
 
-.admino-rm.is-dark {
+.admino-rm.is-dark,
+html.admino-theme-dark .admino-rm {
     --rm-bg: #11151c;
     --rm-surface: #191e27;
     --rm-surface-2: #151a22;

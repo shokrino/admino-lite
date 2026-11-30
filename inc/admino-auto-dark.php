@@ -1,21 +1,13 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Automatic dashboard dark mode.
- *
- * The existing light and dark stylesheets remain the single source of truth.
- * Auto mode only selects the correct asset from 19:00 until 07:00, based on
- * the visitor's local browser clock.
- */
-
 function admino_auto_dark_dashboard_enabled() {
     $value = admnl_options( 'admin_style' );
     return false !== $value && 'false' !== $value && 'off' !== $value && 0 !== $value && '0' !== $value;
 }
 
 function admino_auto_dark_stylesheet_version() {
-    return ADMNL_VERSION . '-glassmorphism-22';
+    return ADMNL_VERSION . '-glassmorphism-24';
 }
 
 function admino_auto_dark_selected_theme() {

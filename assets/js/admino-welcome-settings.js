@@ -40,9 +40,12 @@
             wrap.querySelector('.admino-welcome-preview-icon .dashicons').hidden = false;
         });
     }
+    function isDark() {
+        return !!cfg.isDark || document.documentElement.classList.contains('admino-theme-dark');
+    }
     function resolvedColor(id, lightColor, darkColor) {
         var current = value(id, lightColor) || lightColor;
-        return cfg.isDark && current.toLowerCase() === lightColor.toLowerCase() ? darkColor : current;
+        return isDark() && current.toLowerCase() === lightColor.toLowerCase() ? darkColor : current;
     }
     function updatePreviewNow() {
         frame = 0;
@@ -63,7 +66,7 @@
         card.style.setProperty('--preview-secondary-text', resolvedColor('welcome_secondary_text_color', '#344054', '#f5f7fb'));
         card.style.setProperty('--preview-radius', '16px');
         wrap.classList.toggle('is-disabled', !enabled);
-        wrap.classList.toggle('is-dark', !!cfg.isDark);
+        wrap.classList.toggle('is-dark', isDark());
 
         var eyebrow = tab.querySelector('.admino-welcome-preview-eyebrow');
         var title = tab.querySelector('.admino-welcome-preview-title');

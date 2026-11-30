@@ -478,3 +478,12 @@ body.js .admino-welcome-card[data-admino-welcome-pending] {
         flex: 1 1 160px;
     }
 }
+html.admino-theme-dark .admino-welcome-card.admino-welcome-auto {
+    --admino-welcome-bg: var(--admino-welcome-bg-dark) !important;
+    --admino-welcome-title: var(--admino-welcome-title-dark) !important;
+    --admino-welcome-text: var(--admino-welcome-text-dark) !important;
+    --admino-welcome-border: var(--admino-welcome-border-dark) !important;
+    --admino-welcome-shadow: var(--admino-welcome-shadow-dark) !important;
+    --admino-welcome-secondary-bg: var(--admino-welcome-secondary-bg-dark) !important;
+    --admino-welcome-secondary-text: var(--admino-welcome-secondary-text-dark) !important;
+}

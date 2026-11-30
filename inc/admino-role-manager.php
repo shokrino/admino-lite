@@ -1015,7 +1015,7 @@ add_action( 'wp_ajax_admino_rm_restore_snapshot', 'admino_rm_ajax_restore_snapsh
 function admino_rm_enqueue_assets() {
     if ( ! isset( $_GET['page'] ) || 'admnl_option_settings' !== sanitize_key( wp_unslash( $_GET['page'] ) ) ) return;
     $version = ADMNL_VERSION . '-role-manager-20260823-v11';
-    wp_enqueue_style( 'admino-role-manager', ADMNL_ASSETS . '/css/admino-role-manager.css', array( 'dashicons' ), ADMNL_VERSION . '-role-manager-list-4' );
+    wp_enqueue_style( 'admino-role-manager', ADMNL_ASSETS . '/css/admino-role-manager.css', array( 'dashicons' ), ADMNL_VERSION . '-role-manager-list-5' );
     wp_enqueue_script( 'admino-role-manager', ADMNL_ASSETS . '/js/admino-role-manager.js', array(), $version, true );
     wp_localize_script( 'admino-role-manager', 'adminoRoleManager', array(
         'ajaxUrl' => admin_url( 'admin-ajax.php' ),

@@ -93,16 +93,12 @@ function admino_search_enqueue_assets( $hook ) {
 		return;
 	}
 
-	wp_enqueue_style( 'admino-search', ADMNL_ASSETS . '/css/admino-search.css', array( 'dashicons' ), ADMNL_VERSION . '-shortcut-1' );
-	wp_enqueue_script( 'admino-search', ADMNL_ASSETS . '/js/admino-search.js', array(), ADMNL_VERSION . '-shortcut-1', true );
+	wp_enqueue_style( 'admino-search', ADMNL_ASSETS . '/css/admino-search.css', array( 'dashicons' ), ADMNL_VERSION . '-shortcut-3' );
+	wp_enqueue_script( 'admino-search', ADMNL_ASSETS . '/js/admino-search.js', array(), ADMNL_VERSION . '-shortcut-3', true );
 	wp_localize_script( 'admino-search', 'adminoSearchData', admino_search_get_localized_data() );
 }
 add_action( 'admin_enqueue_scripts', 'admino_search_enqueue_assets', 30 );
 
-/**
- * Quick-access shortcuts shown before the user types anything,
- * filtered down to what they actually have permission to open.
- */
 function admino_search_quick_access_items() {
 	$items = array(
 		array(

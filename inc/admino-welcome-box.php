@@ -199,6 +199,24 @@ function admino_welcome_render() {
         '--admino-welcome-bg:%1$s;--admino-welcome-accent:%2$s;--admino-welcome-title:%3$s;--admino-welcome-text:%4$s;--admino-welcome-border:%5$s;--admino-welcome-radius:%6$s;--admino-welcome-shadow:%7$s;--admino-welcome-button-text:%8$s;--admino-welcome-secondary-bg:%9$s;--admino-welcome-secondary-text:%10$s;',
         esc_attr( $background ), esc_attr( $accent ), esc_attr( $title_color ), esc_attr( $text_color ), esc_attr( $border ), esc_attr( $radius ), esc_attr( $shadow ), esc_attr( $button_text ), esc_attr( $secondary_background ), esc_attr( $secondary_text_color )
     );
+
+    if ( 'auto' === admnl_options( 'admin_style_type' ) ) {
+        $night = array(
+            'bg'             => array( 'welcome_bg_color', '#FFFFFF', '#171A21' ),
+            'title'          => array( 'welcome_title_color', '#101828', '#F5F7FB' ),
+            'text'           => array( 'welcome_text_color', '#667085', '#AEB6C5' ),
+            'secondary-bg'   => array( 'welcome_secondary_bg_color', '#FFFFFF', '#252A34' ),
+            'secondary-text' => array( 'welcome_secondary_text_color', '#344054', '#F5F7FB' ),
+        );
+        foreach ( $night as $var => $spec ) {
+            $value  = admino_welcome_sanitize_hex( admino_welcome_dark_default( admino_welcome_option( $spec[0], $spec[1] ), $spec[1], $spec[2], true ), $spec[2] );
+            $style .= '--admino-welcome-' . $var . '-dark:' . $value . ';';
+        }
+        $night_border = admino_welcome_sanitize_hex( admino_welcome_dark_default( admino_welcome_option( 'welcome_border_color', '#E4E9F1' ), '#E4E9F1', '#2A303B', true ), '#2A303B' );
+        $style       .= '--admino-welcome-border-dark:' . ( admino_welcome_bool( 'welcome_border', true ) ? '1px solid ' . $night_border : '0 solid transparent' ) . ';';
+        $style       .= '--admino-welcome-shadow-dark:0 10px 32px rgba(0,0,0,.18);';
+        $classes[]    = 'admino-welcome-auto';
+    }
     ?>
     <section class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" style="<?php echo esc_attr( $style ); ?>" aria-label="<?php echo esc_attr__( 'Welcome', 'admino-l' ); ?>" data-admino-welcome-pending>
         <div class="admino-welcome-decoration admino-welcome-decoration-one" aria-hidden="true"></div>
@@ -263,7 +281,7 @@ function admino_welcome_enqueue_dashboard_assets( $hook ) {
         return;
     }
 
-    $asset_version = ADMNL_VERSION . '-welcome-full-width-1';
+    $asset_version = ADMNL_VERSION . '-welcome-full-width-2';
     wp_enqueue_style( 'admino-welcome-box', ADMNL_ASSETS . '/css/admino-welcome-box.css', array(), $asset_version );
     wp_enqueue_script( 'admino-welcome-box', ADMNL_ASSETS . '/js/admino-welcome-box.js', array(), $asset_version, true );
 
@@ -282,7 +300,7 @@ function admino_welcome_enqueue_settings_assets( $hook ) {
         return;
     }
 
-    $asset_version = ADMNL_VERSION . '-welcome-preview-events-1';
+    $asset_version = ADMNL_VERSION . '-welcome-preview-events-2';
     wp_enqueue_style( 'admino-welcome-settings', ADMNL_ASSETS . '/css/admino-welcome-settings.css', array(), ADMNL_VERSION . '-welcome-hero-circle-3' );
     wp_enqueue_script( 'admino-welcome-settings', ADMNL_ASSETS . '/js/admino-welcome-settings.js', array(), $asset_version, true );
     wp_localize_script( 'admino-welcome-settings', 'adminoWelcomePreview', array(
